@@ -1,0 +1,551 @@
+@import "tailwindcss";
+
+/*
+ * Identidad Terralia derivada de la aplicación anterior (ámbar + neutros fríos).
+ * Los valores se re-derivan del CSS histórico: no se copia código, solo la
+ * identidad visual que el producto ya tenía.
+ */
+@theme {
+  --color-fondo: #eef1f5;
+  --color-panel: #ffffff;
+  --color-panel-2: #f5f7fa;
+  --color-borde: #d9e0e8;
+  --color-tinta: #16212e;
+  --color-tinta-2: #48586b;
+  --color-tinta-3: #7e8ea0;
+  --color-acento: #d97706;
+  --color-acento-osc: #b45309;
+  --color-azul: #2563eb;
+  --color-malva: #e58ce5;
+  --color-peligro: #e5534b;
+  --color-ok: #3fb950;
+
+  /* La rampa slate existente se re-mapea a los neutros del legacy para que
+     las páginas aún no migradas cambien de piel sin tocar su JSX. */
+  --color-slate-50: #eef1f5;
+  --color-slate-100: #f5f7fa;
+  --color-slate-200: #d9e0e8;
+  --color-slate-300: #cfd8e2;
+  --color-slate-400: #9aa8b7;
+  --color-slate-500: #7e8ea0;
+  --color-slate-600: #48586b;
+  --color-slate-700: #344354;
+  --color-slate-800: #243242;
+  --color-slate-900: #1c2836;
+  --color-slate-950: #16212e;
+
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
+    sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-acento-osc);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-acento);
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--color-panel-2);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 0.625rem 1rem;
+    font-weight: 600;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+
+  .btn:hover {
+    border-color: var(--color-acento);
+  }
+
+  .btn-primario {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: #06231c;
+  }
+
+  .btn-primario:hover {
+    background: var(--color-acento-osc);
+    border-color: var(--color-acento-osc);
+    color: #fff;
+  }
+
+  .btn-peligro:hover {
+    border-color: var(--color-peligro);
+    color: var(--color-peligro);
+  }
+
+  .btn-mini {
+    padding: 0.125rem 0.5625rem;
+    font-size: 0.6875rem;
+  }
+
+  .campo-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--color-tinta-2);
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+
+  .campo-input {
+    width: 100%;
+    background: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: var(--color-tinta);
+    outline: none;
+  }
+
+  .campo-input:focus {
+    border-color: var(--color-acento);
+  }
+
+  .panel-card {
+    background: var(--color-panel);
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+  }
+
+  .of-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-panel);
+    font-size: 12.5px;
+  }
+
+  .of-tabla th {
+    background: var(--color-panel-2);
+    border-bottom: 1px solid var(--color-borde);
+    color: var(--color-tinta-3);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 8px 12px;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .of-tabla td {
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-borde) 60%, transparent);
+    color: var(--color-tinta);
+    padding: 8px 12px;
+    vertical-align: middle;
+  }
+
+  .of-tabla tbody tr:hover {
+    background: color-mix(in srgb, var(--color-acento) 6%, transparent);
+  }
+
+  .of-tabla .n,
+  .n {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .of-tarjeta {
+    background: var(--color-panel);
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    padding: 14px 20px;
+  }
+
+  .of-tarjeta b {
+    display: block;
+    color: var(--color-acento);
+    font-size: 22px;
+  }
+
+  .of-tarjeta span {
+    color: var(--color-tinta-3);
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  .pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--color-borde);
+  }
+
+  .pestana {
+    border-bottom: 2px solid transparent;
+    color: var(--color-tinta-3);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    padding: 10px 4px;
+    text-align: center;
+  }
+
+  .pestana:hover {
+    color: var(--color-tinta-2);
+  }
+
+  .pestana-activa {
+    border-bottom-color: var(--color-acento);
+    color: var(--color-acento);
+  }
+
+  .vacio-panel {
+    color: var(--color-tinta-3);
+    font-size: 13px;
+    padding: 30px 10px;
+    text-align: center;
+  }
+
+  .aviso {
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .aviso-peligro {
+    background: color-mix(in srgb, var(--color-peligro) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-peligro) 45%, transparent);
+    color: #9f2f29;
+  }
+
+  .aviso-ok {
+    background: color-mix(in srgb, var(--color-ok) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-ok) 45%, transparent);
+    color: #1f6b33;
+  }
+
+  .aviso-ambar {
+    background: color-mix(in srgb, var(--color-acento) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-acento) 40%, transparent);
+    color: #7a4a05;
+  }
+
+  .grupo-menu summary {
+    align-items: center;
+    border-radius: 7px;
+    color: var(--color-tinta-2);
+    cursor: pointer;
+    display: flex;
+    font-size: 11px;
+    font-weight: 700;
+    gap: 6px;
+    letter-spacing: 0.07em;
+    line-height: 1.35;
+    list-style: none;
+    padding: 5px 10px;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .grupo-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .grupo-menu summary svg {
+    color: var(--color-tinta-3);
+    transition: transform 0.12s;
+  }
+
+  .grupo-menu[open] summary svg {
+    transform: rotate(90deg);
+  }
+
+  .grupo-menu summary:hover {
+    background: color-mix(in srgb, var(--color-tinta) 6%, transparent);
+    color: var(--color-tinta);
+  }
+
+  .grupo-menu-activo > summary {
+    background: color-mix(in srgb, var(--color-acento) 9%, transparent);
+    color: var(--color-acento-osc);
+  }
+
+  .grupo-menu-activo > summary svg {
+    color: var(--color-acento-osc);
+  }
+
+  .grupo-menu-activo > summary:hover {
+    background: color-mix(in srgb, var(--color-acento) 14%, transparent);
+  }
+
+  .grupo-menu + .grupo-menu {
+    border-top: 1px solid
+      color-mix(in srgb, var(--color-borde) 75%, transparent);
+    margin-top: 3px;
+    padding-top: 3px;
+  }
+
+  /* El menú se desplaza sin barra visible; el pie difumina la salida. */
+  .sidebar-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-fade {
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--color-panel) 92%
+    );
+    -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 70%);
+    mask-image: linear-gradient(to bottom, transparent 8%, #000 70%);
+  }
+
+  .nav-lateral {
+    border-radius: 8px;
+    color: var(--color-tinta-2);
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.35;
+    padding: 5px 12px;
+    transition: background 0.12s;
+  }
+
+  .nav-lateral:hover {
+    background: var(--color-panel-2);
+    color: var(--color-tinta);
+  }
+
+  .nav-lateral-activo {
+    background: color-mix(in srgb, var(--color-acento) 12%, transparent);
+    color: var(--color-acento-osc);
+    font-weight: 700;
+  }
+}
+
+/*
+ * Compatibilidad con las páginas aún no migradas: los botones primarios
+ * actuales usan bg-slate-950/bg-slate-900. Se pintan en ámbar sin tocar su
+ * JSX. El selector se limita a botones y enlaces para no alterar superficies.
+ */
+button.bg-slate-950,
+button.bg-slate-900,
+a.bg-slate-950,
+a.bg-slate-900,
+label.bg-slate-950,
+label.bg-slate-900 {
+  background-color: var(--color-acento);
+  color: #06231c;
+}
+
+button.bg-slate-950:hover,
+button.bg-slate-900:hover,
+a.bg-slate-950:hover,
+a.bg-slate-900:hover,
+label.bg-slate-950:hover,
+label.bg-slate-900:hover {
+  background-color: var(--color-acento-osc);
+  color: #fff;
+}
+
+/*
+ * Identidad propia de los formularios públicos legacy (teal "OBRA").
+ * Se conserva a propósito: el legacy tenía dos pieles y esta era la de los
+ * formularios que rellenan las empresas.
+ */
+.obra-publica {
+  background: #f7f9fa;
+  color: #1a2430;
+  min-height: 100vh;
+}
+
+body:has(.obra-publica) {
+  background: #f7f9fa;
+}
+
+.obra-publica .bg-white {
+  background-color: #fff;
+}
+
+.obra-publica .bg-slate-50,
+.obra-publica .bg-slate-100 {
+  background-color: #f1f5f7;
+}
+
+.obra-publica .bg-slate-200 {
+  background-color: #dde3e8;
+}
+
+.obra-publica .border-slate-200,
+.obra-publica .border-slate-300 {
+  border-color: #dde3e8;
+}
+
+.obra-publica .text-slate-950,
+.obra-publica .text-slate-900 {
+  color: #1a2430;
+}
+
+.obra-publica .text-slate-700,
+.obra-publica .text-slate-600 {
+  color: #5a6674;
+}
+
+.obra-publica .text-slate-500,
+.obra-publica .text-slate-400 {
+  color: #8d99a5;
+}
+
+.obra-publica .bg-emerald-500,
+.obra-publica .bg-emerald-600 {
+  background-color: #2fbf9b;
+}
+
+.obra-publica .bg-emerald-800 {
+  background-color: #1a9d78;
+}
+
+.obra-publica .border-emerald-200 {
+  border-color: #2fbf9b;
+}
+
+.obra-publica .bg-emerald-50 {
+  background-color: #e8f5f0;
+}
+
+.obra-publica .text-emerald-900,
+.obra-publica .text-emerald-800 {
+  color: #146b53;
+}
+
+.obra-publica button.bg-slate-950,
+.obra-publica button.bg-slate-900,
+.obra-publica a.bg-slate-950,
+.obra-publica a.bg-slate-900 {
+  background-color: #2fbf9b;
+  color: #fff;
+}
+
+.obra-publica button.bg-slate-950:hover,
+.obra-publica button.bg-slate-900:hover,
+.obra-publica a.bg-slate-950:hover,
+.obra-publica a.bg-slate-900:hover {
+  background-color: #1a9d78;
+  color: #fff;
+}
+
+.obra-publica .campo-input {
+  background: #fff;
+  border-color: #dde3e8;
+}
+
+.obra-publica .campo-input:focus {
+  border-color: #2fbf9b;
+}
+
+.obra-publica .panel-card {
+  border-color: #dde3e8;
+  border-radius: 12px;
+}
+
+.obra-publica .obra-sidebar {
+  background: #fff;
+  border-right: 1px solid #dde3e8;
+  padding: 20px 16px;
+}
+
+.obra-publica .obra-main {
+  margin: 0 auto;
+  max-width: 680px;
+  padding: 24px 20px 80px;
+}
+
+/*
+ * Preferencia de densidad del perfil. Se aplica en <html> y reduce solo el
+ * aire vertical de las tablas; el resto de la interfaz conserva su escala.
+ */
+html[data-densidad="compacta"] table th,
+html[data-densidad="compacta"] table td {
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+html[data-densidad="compacta"] .of-tabla {
+  font-size: 12px;
+}
+
+/*
+ * Paleta de búsqueda (EX-30). Entrada tipo Spotlight: el velo funde y el
+ * panel sube unos píxeles con una escala mínima. Se desactiva con
+ * `prefers-reduced-motion`.
+ */
+@keyframes paleta-velo {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes paleta-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.paleta-velo {
+  animation: paleta-velo 150ms ease-out both;
+}
+
+.paleta-entrada {
+  animation: paleta-entrada 190ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paleta-velo,
+  .paleta-entrada {
+    animation: none;
+  }
+}

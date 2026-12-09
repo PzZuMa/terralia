@@ -1,0 +1,10 @@
+{
+  "id": "66666666-6666-4666-8666-666666666666",
+  "asiento": "IMP-E10",
+  "nombre": "Plano ausente",
+  "items": [],
+  "plano": {
+    "archivo": "plano-inexistente.png",
+    "tipo": "image/png"
+  }
+}

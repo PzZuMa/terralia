@@ -1,0 +1,26 @@
+[
+  {
+    "id": "d1000000-0000-4000-8000-000000000001",
+    "fecha": "2026-02-01",
+    "tipo": "gasto",
+    "categoria": "software/suscripciones",
+    "concepto": "Suscripción mensual",
+    "importe": 49.9,
+    "expedienteId": "e0000000-0000-4000-8000-000000000201",
+    "creadoEn": "2026-02-01T09:00:00Z"
+  },
+  {
+    "id": "d1000000-0000-4000-8000-000000000002",
+    "fecha": "2026-02-02",
+    "tipo": "ingreso",
+    "concepto": "Honorarios cobrados",
+    "importe": 1000
+  },
+  {
+    "id": "d1000000-0000-4000-8000-000000000003",
+    "fecha": "2026-02-03",
+    "tipo": "gasto",
+    "concepto": "Importe mal formado",
+    "importe": "mucho"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "ultimoCiclo": {
+    "id": "2026-04-01T08-00-00-000Z",
+    "inicio": "2026-04-01T08:00:00.000Z",
+    "fin": "2026-04-01T08:05:00.000Z",
+    "llamadas": 3,
+    "propuestas": 1,
+    "errores": 0,
+    "ms": 300000,
+    "motor": {
+      "proveedor": "openrouter",
+      "modelo": "modelo-sintetico"
+    }
+  },
+  "enCurso": {
+    "id": "2026-04-02T08-00-00-000Z",
+    "inicio": "2026-04-02T08:00:00.000Z",
+    "pid": 1234
+  },
+  "ultimas": {
+    "secretaria:skill:Mesa/revisar-partidas@": "2026-04-01T08:04:00.000Z"
+  },
+  "ajustes": {
+    "Mesa:Med/revisar-partidas": "semanal"
+  }
+}

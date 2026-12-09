@@ -1,0 +1,52 @@
+[
+  {
+    "id": "d1000000-0000-4000-8000-000000000001",
+    "fecha": "2026-03-02T10:00:00.000Z",
+    "tipo": "visita",
+    "texto": "Cubierta al 80%, fontanero sin venir",
+    "expedienteId": "e0000000-0000-4000-8000-000000000201",
+    "usuario": "Socio Histórico",
+    "origen": "diario",
+    "creadoEn": "2026-03-02T10:00:00.000Z",
+    "actualizadoEn": "2026-03-02T10:05:00.000Z",
+    "fotos": [
+      {
+        "nombre": "obra-1.jpg",
+        "datos": "data:image/jpeg;base64,/9j/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "kb": 1
+      },
+      {
+        "nombre": "obra-2.png",
+        "datos": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9Zl9sAAAAASUVORK5CYII=",
+        "kb": 1
+      },
+      {
+        "nombre": "malo.gif",
+        "datos": "data:image/gif;base64,R0lGODlhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "kb": 1
+      }
+    ]
+  },
+  {
+    "id": "d1000000-0000-4000-8000-000000000002",
+    "tipo": "nota",
+    "texto": "Pendiente de foto",
+    "usuario": "Socio Histórico",
+    "origen": "diario",
+    "creadoEn": "2026-03-03T08:00:00.000Z",
+    "actualizadoEn": "2026-03-03T08:00:00.000Z"
+  },
+  {
+    "id": "d1000000-0000-4000-8000-000000000003",
+    "tipo": "nota",
+    "texto": "   ",
+    "usuario": "Socio Histórico"
+  },
+  {
+    "id": "d1000000-0000-4000-8000-000000000004",
+    "tipo": "incidencia",
+    "texto": "Entrada con expediente ajeno",
+    "expedienteId": "e0000000-0000-4000-8000-000000009999",
+    "usuario": "Socio Histórico"
+  }
+]

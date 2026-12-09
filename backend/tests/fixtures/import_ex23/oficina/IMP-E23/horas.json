@@ -1,0 +1,38 @@
+[
+  {
+    "id": "a6000000-0000-4000-8000-00000000e231",
+    "t": "2026-03-01T09:00:00.000Z",
+    "usuarioId": "00000000-0000-4000-8000-0000000000aa",
+    "usuario": "Usuario Histórico",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231",
+    "fase": "medición",
+    "tipo": "directa",
+    "minutos": 90,
+    "nota": "Visita sintética",
+    "creadoEn": "2026-03-01T09:00:00.000Z"
+  },
+  {
+    "id": "a6000000-0000-4000-8000-00000000e232",
+    "t": "2026-03-01T10:00:00.000Z",
+    "usuario": "Usuario Histórico",
+    "fase": null,
+    "tipo": "estructural",
+    "minutos": 30,
+    "nota": null
+  },
+  {
+    "id": "a6000000-0000-4000-8000-00000000e239",
+    "t": "2026-03-01T11:00:00.000Z",
+    "usuario": "Usuario Histórico",
+    "tipo": "directa",
+    "minutos": "no-es-un-numero"
+  },
+  {
+    "id": "a6000000-0000-4000-8000-00000000e23a",
+    "t": "2026-03-01T12:00:00.000Z",
+    "usuario": "Usuario Histórico",
+    "expedienteId": "e0000000-0000-4000-8000-000000009999",
+    "tipo": "directa",
+    "minutos": 15
+  }
+]

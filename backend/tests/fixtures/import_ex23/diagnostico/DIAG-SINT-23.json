@@ -1,0 +1,14 @@
+{
+  "empresa": {
+    "nombre": "Empresa Sintética 23",
+    "personas": 2
+  },
+  "contabilidad": {
+    "facturacionAnual": 100000
+  },
+  "_meta": {
+    "codigo": "DIAG-SINT-23",
+    "empresa": "Empresa Sintética 23",
+    "actualizadoEn": "2026-04-12T08:00:00.000Z"
+  }
+}

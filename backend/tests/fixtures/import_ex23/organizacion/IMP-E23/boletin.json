@@ -1,0 +1,26 @@
+{
+  "id": "2026-04-01T08-00-00-000Z",
+  "asiento": "IMP-E23",
+  "inicio": "2026-04-01T08:00:00.000Z",
+  "fin": "2026-04-01T08:05:00.000Z",
+  "motor": {
+    "proveedor": "openrouter",
+    "modelo": "modelo-sintetico"
+  },
+  "investigacion": true,
+  "departamentos": [
+    {
+      "id": "secretaria",
+      "nombre": "Secretaría",
+      "icono": "📋",
+      "tareas": [],
+      "propuestas": 1,
+      "resumen": "Resumen sintético"
+    }
+  ],
+  "texto": "Boletín sintético del ciclo.",
+  "llamadas": 3,
+  "propuestas": 1,
+  "errores": 0,
+  "bandejaPendiente": 1
+}

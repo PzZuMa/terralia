@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Dossier {{ nombre|texto }}</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font: 11px/1.5 "DejaVu Sans", "Helvetica Neue", Arial, sans-serif; color: #1a2430; margin: 0; }
+  .dossier h1 { font-size: 20px; margin: 0 0 4px; border-bottom: 2px solid #f59e0b; padding-bottom: 6px; }
+  .dossier h2 { font-size: 14px; margin: 18px 0 6px; color: #0e1319; }
+  .dos-meta { color: #5a6674; font-size: 10px; margin: 4px 0 10px; }
+  .dos-plano { position: relative; width: 100%; margin: 8px 0 12px; page-break-inside: avoid; }
+  .dos-plano-base { display: block; width: 100%; height: auto; }
+  .dos-plano-overlay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .dos-nota { color: #5a6674; font-size: 10px; margin: 4px 0 10px; }
+  .dos-tabla { border-collapse: collapse; width: 100%; margin: 8px 0; }
+  .dos-tabla th, .dos-tabla td { border: 1px solid #ccd3da; padding: 4px 6px; text-align: left; vertical-align: top; }
+  .dos-tabla th { background: #f2f4f7; font-size: 10px; }
+  .dos-tabla .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .dos-total { margin: 8px 0; }
+  .dos-pend { margin: 4px 0 8px 18px; padding: 0; }
+  .dos-pend li { margin: 2px 0; }
+  .dos-pie { margin-top: 18px; border-top: 1px solid #ccd3da; padding-top: 8px; color: #5a6674; font-size: 9px; }
+  code { font-size: 9px; background: #f2f4f7; padding: 1px 3px; }
+  @media print {
+    .dos-plano { page-break-inside: avoid; }
+    .dos-tabla tr { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="dossier">
+  <h1>OBRA — {{ nombre|texto }}</h1>
+  <p class="dos-meta">Dossier de la obra · {{ fecha }} {{ hora }}
+  · escala: {{ escala_texto }} · zona climática: {{ zona_texto|texto }} · {{ num_mediciones }} mediciones</p>
+  {% if plano and plano.imagen %}
+  <div class="dos-plano">
+    <img class="dos-plano-base" src="{{ plano.imagen }}" alt="Plano anotado con las mediciones">
+    {% if plano.overlay %}<img class="dos-plano-overlay" src="{{ plano.overlay }}" alt="">{% endif %}
+  </div>
+  {% endif %}
+  {% if plano and plano.nota %}<p class="dos-nota">{{ plano.nota|texto }}</p>{% endif %}
+  <h2>Mediciones y presupuesto</h2>
+  <table class="dos-tabla">
+    <thead>
+      <tr><th>Partida</th><th>Tipo</th><th>Cant.</th><th>Ud</th><th>€/ud</th><th>Desp.</th><th>Importe</th></tr>
+    </thead>
+    <tbody>
+      {% for fila in filas %}
+      <tr>
+        <td>{{ fila.etiqueta|texto }}</td>
+        <td>{{ fila.tipo|texto }}</td>
+        <td class="n">{{ fila.cantidad }}</td>
+        <td>{{ fila.unidad|texto }}</td>
+        <td class="n">{{ fila.precio }}</td>
+        <td class="n">{{ fila.desperdicio }}</td>
+        <td class="n">{{ fila.importe }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">Sin mediciones.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="dos-total">Total (antes de impuestos): <b>{{ total_texto }}</b></p>
+  {% if comprobaciones %}
+  <h2>Comprobaciones y predimensionado</h2>
+  <table class="dos-tabla">
+    <thead>
+      <tr><th>Elemento</th><th>Detalle</th><th>Resultado</th><th>Evidencia</th></tr>
+    </thead>
+    <tbody>
+      {% for comprobacion in comprobaciones %}
+      <tr>
+        <td>{{ comprobacion.elemento|texto }}</td>
+        <td>{{ comprobacion.detalle|texto }}</td>
+        <td><b>{{ comprobacion.resultado|texto }}</b>{% if comprobacion.predimensionado %} (predim.){% endif %}</td>
+        <td><code>{{ comprobacion.evidencia_id|texto }}</code><br>{{ comprobacion.evidencia_ref|texto }}<br>{{ comprobacion.evidencia_estado|texto }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  {% if evidencias %}
+  <h2>Normativa y jurisprudencia (evidencias UrbaLex)</h2>
+  <table class="dos-tabla">
+    <thead>
+      <tr><th>Fecha</th><th>Tipo</th><th>Norma / contenido</th><th>Revisión</th><th>Certificado</th></tr>
+    </thead>
+    <tbody>
+      {% for evidencia in evidencias %}
+      <tr>
+        <td>{{ evidencia.fecha|texto }}</td>
+        <td>{{ evidencia.tipo|texto }}</td>
+        <td>{{ evidencia.contenido|texto }}</td>
+        <td>{{ evidencia.revision|texto }}</td>
+        <td><code>{{ evidencia.certificado|texto }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="dos-pend">Certificados documentales de comprobación de vigencia: comprobación documental efectuada por UrbaLex; no constituyen certificación administrativa, no llevan firma cualificada y no acreditan aplicabilidad a parcela.</p>
+  {% endif %}
+  <h2>Pendientes</h2>
+  {% if pendientes %}
+  <ul class="dos-pend">
+    {% for pendiente in pendientes %}<li>{{ pendiente|texto }}</li>{% endfor %}
+  </ul>
+  {% else %}
+  <p>Sin pendientes detectados.</p>
+  {% endif %}
+  <p class="dos-pie">Documento generado por OBRA como herramienta de apoyo. Las comprobaciones reflejan únicamente las reglas
+  registradas y su estado de veracidad; el predimensionado es orientativo. No sustituye el proyecto visado ni el criterio
+  del técnico responsable. Revisión: {{ nombre|texto }} · {{ fecha_iso }}.</p>
+</div>
+</body>
+</html>

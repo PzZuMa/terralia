@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "f1000000-0000-4000-8000-00000000e231",
+      "t": "2026-04-03T08:00:00.000Z",
+      "titulo": "Ítem sintético de backlog",
+      "prioridad": "alta",
+      "estado": "pendiente",
+      "pedidoPor": "Dirección"
+    },
+    {
+      "t": "2026-04-04T08:00:00.000Z",
+      "titulo": "Ítem sintético sin id",
+      "prioridad": "inventada"
+    }
+  ]
+}

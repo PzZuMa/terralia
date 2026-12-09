@@ -1,0 +1,23 @@
+[
+  {
+    "id": "b1000000-0000-4000-8000-000000000001",
+    "fecha": "2026-01-04",
+    "titulo": "Verificar replanteo antes de cimentar",
+    "detalle": "El replanteo se hizo tarde",
+    "ambito": "técnica",
+    "expedienteId": "e0000000-0000-4000-8000-000000000201",
+    "aplicada": true,
+    "creadoEn": "2026-01-04T09:00:00Z"
+  },
+  {
+    "id": "b1000000-0000-4000-8000-000000000002",
+    "fecha": "2026-01-05",
+    "titulo": "Lección sin expediente",
+    "detalle": "Detalle suelto"
+  },
+  {
+    "id": "b1000000-0000-4000-8000-000000000003",
+    "fecha": "2026-01-06",
+    "titulo": "Lección sin detalle"
+  }
+]

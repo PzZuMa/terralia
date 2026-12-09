@@ -1,0 +1,19 @@
+[
+  {
+    "id": "d0000000-0000-4000-8000-000000000001",
+    "expedienteId": "e0000000-0000-4000-8000-000000000102",
+    "tramite": "obra menor",
+    "organismo": "Ayuntamiento",
+    "fechaSolicitud": "2026-07-01",
+    "refExpediente": "LIC-7",
+    "estado": "presentada",
+    "notas": "Pendiente de informe",
+    "creadoEn": "2026-07-01T12:00:00Z"
+  },
+  {
+    "id": "d0000000-0000-4000-8000-000000000002",
+    "expedienteId": "e0000000-0000-4000-8000-000000000999",
+    "tramite": "licencia ambiental",
+    "estado": "presentada"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "nombre": "Estudio Importado",
+  "cif": "B99999999",
+  "direccion": "Calle Import 9",
+  "telefono": "611111111",
+  "email": "import@ejemplo.es",
+  "colegiado": "COAM-IMP",
+  "polizaRc": "RC-IMP / 2027",
+  "iban": "ES11 1111 1111 1111 1111 1111",
+  "campoDesconocido": "se ignora"
+}

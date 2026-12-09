@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "segmentos": 2,
+  "ml_muros": 7.5,
+  "losas": 1,
+  "m2_losas": 12.5,
+  "marcadores": 2,
+  "sin_geometria": 1,
+  "avisos": [],
+  "volumen_muros_m3": 4.5,
+  "parametros": {
+    "grosor_muro_m": 0.3,
+    "altura_muro_m": 3.0,
+    "canto_losa_m": 0.3
+  },
+  "ficheros": [
+    "modelo.ifc",
+    "modelo.FCStd"
+  ]
+}

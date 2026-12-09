@@ -1,0 +1,26 @@
+[
+  {
+    "id": "a1000000-0000-4000-8000-000000000001",
+    "titulo": "Tarea antigua hecha",
+    "hecha": true,
+    "creadoEn": "2026-01-10T08:00:00Z"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000002",
+    "titulo": "Tarea en curso",
+    "vence": "2026-09-01",
+    "estado": "en_curso",
+    "expedienteId": "e0000000-0000-4000-8000-000000000201",
+    "notas": "Con expediente",
+    "actualizadoEn": "2026-02-01T10:30:00Z"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000003",
+    "vence": "2026-09-02"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000004",
+    "titulo": "Expediente de otro asiento",
+    "expedienteId": "e0000000-0000-4000-8000-000000000999"
+  }
+]

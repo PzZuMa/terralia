@@ -1,0 +1,19 @@
+[
+  {
+    "id": "a8000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-02-10T10:00:00.000Z",
+    "titulo": "Propuesta sintética de honorarios",
+    "horas": 120,
+    "costeDirecto": 3000.5,
+    "honorarios": 6000,
+    "costeEstructural": 1800,
+    "beneficioBruto": 1200,
+    "sueloNegociacion": 4500,
+    "estado": "presentada"
+  },
+  {
+    "id": "a8000000-0000-4000-8000-00000000e239",
+    "titulo": "   ",
+    "horas": 10
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "c1000000-0000-4000-8000-000000000001",
+    "fecha": "2026-01-03",
+    "tipo": "patología",
+    "cliente": "Comunidad Mar 3",
+    "expedienteId": "e0000000-0000-4000-8000-000000000202",
+    "elemento": "forjado",
+    "hipotesis": "Humedad ascendente",
+    "hallazgos": "Fisuras",
+    "causa": "Capilaridad",
+    "estado": "borrador",
+    "creadoEn": "2026-01-03T09:00:00Z"
+  },
+  {
+    "id": "c1000000-0000-4000-8000-000000000002",
+    "fecha": "2026-01-07"
+  },
+  {
+    "id": "c1000000-0000-4000-8000-000000000003",
+    "tipo": "dictamen"
+  }
+]

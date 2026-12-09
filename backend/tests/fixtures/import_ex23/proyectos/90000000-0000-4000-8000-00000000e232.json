@@ -1,0 +1,20 @@
+{
+  "id": "90000000-0000-4000-8000-00000000e232",
+  "asiento": "IMP-E23",
+  "nombre": "Proyecto sintético con DXF",
+  "escala": null,
+  "sistema": "m",
+  "pagina": 1,
+  "zona": "",
+  "items": [],
+  "plano": {
+    "archivo": "vivienda.dxf",
+    "tipo": "application/dxf",
+    "original": "vivienda.dxf"
+  },
+  "comprobaciones": [],
+  "conversacion": [],
+  "coordinaciones": [],
+  "creadoEn": "2026-04-07T08:00:00.000Z",
+  "actualizadoEn": "2026-04-07T08:05:00.000Z"
+}

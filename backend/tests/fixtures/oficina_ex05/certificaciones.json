@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c0000000-0000-4000-8000-000000000001",
+    "numero": "1",
+    "fecha": "2026-04-01",
+    "expedienteId": "e0000000-0000-4000-8000-000000000101",
+    "importe": 3000,
+    "estado": "cobrada",
+    "concepto": "Primera certificación",
+    "fechaEmision": "2026-04-01",
+    "fechaCobro": "2026-05-01",
+    "creadoEn": "2026-04-01T10:00:00Z"
+  },
+  {
+    "id": "c0000000-0000-4000-8000-000000000002",
+    "numero": "1",
+    "fecha": "2026-05-01",
+    "expedienteId": "e0000000-0000-4000-8000-000000000101",
+    "importe": 1000.5,
+    "estado": "emitida",
+    "concepto": null,
+    "creadoEn": "2026-05-01T10:00:00Z"
+  },
+  {
+    "id": "c0000000-0000-4000-8000-000000000003",
+    "numero": "2",
+    "fecha": "2026-05-02",
+    "expedienteId": null,
+    "importe": 500,
+    "estado": "emitida"
+  }
+]

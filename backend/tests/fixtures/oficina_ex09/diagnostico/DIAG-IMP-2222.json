@@ -1,0 +1,9 @@
+{
+  "empresa": {"nombre": "Import Beta", "personas": 1},
+  "_meta": {
+    "codigo": "DIAG-IMP-2222",
+    "empresa": "Import Beta",
+    "actualizadoEn": "2026-02-15T10:00:00.000Z",
+    "completadas": 1
+  }
+}

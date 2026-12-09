@@ -1,0 +1,22 @@
+[
+  {
+    "id": "a0000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-01-06T10:00:00.000Z",
+    "fecha": "2026-01-06",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231",
+    "tipo": "directriz",
+    "descripcion": "Orden sintética de dirección"
+  },
+  {
+    "id": "a0000000-0000-4000-8000-00000000e232",
+    "fecha": "2026-01-07",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e232",
+    "tipo": "cambio",
+    "descripcion": "Segunda orden sintética"
+  },
+  {
+    "id": "a0000000-0000-4000-8000-00000000e239",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231",
+    "descripcion": "Orden sin fecha"
+  }
+]

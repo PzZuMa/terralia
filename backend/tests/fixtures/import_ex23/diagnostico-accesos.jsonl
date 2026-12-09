@@ -1,0 +1,2 @@
+{"t": "2026-04-12T08:00:00.000Z", "codigo": "DIAG-SINT-23", "ok": true, "empresa": "Empresa Sintética 23"}
+{"t": "2026-04-12T08:05:00.000Z", "codigo": "DIAG-NO-EXISTE", "ok": false, "empresa": null}

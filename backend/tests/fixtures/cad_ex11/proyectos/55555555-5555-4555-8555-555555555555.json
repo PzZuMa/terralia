@@ -1,0 +1,9 @@
+{
+  "id": "55555555-5555-4555-8555-555555555555",
+  "asiento": "OTRO-E11",
+  "nombre": "Proyecto de otro asiento",
+  "items": [],
+  "plano": {"archivo": "vivienda.dxf", "tipo": "application/dxf", "original": "vivienda.dxf"},
+  "creadoEn": "2026-10-20T10:04:00.000Z",
+  "actualizadoEn": "2026-10-20T10:09:00.000Z"
+}

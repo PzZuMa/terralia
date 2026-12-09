@@ -1,0 +1,20 @@
+[
+  {
+    "id": "a4000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-01-15T10:00:00.000Z",
+    "fecha": "2026-01-15",
+    "tipo": "patología",
+    "cliente": "Cliente Sintético",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231",
+    "elemento": "Fachada",
+    "hipotesis": "Hipótesis sintética",
+    "hallazgos": "Hallazgos sintéticos",
+    "causa": "Causa sintética",
+    "estado": "abierta"
+  },
+  {
+    "id": "a4000000-0000-4000-8000-00000000e239",
+    "fecha": "fecha-imposible",
+    "tipo": "peritación"
+  }
+]

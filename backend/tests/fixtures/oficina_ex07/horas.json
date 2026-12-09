@@ -1,0 +1,45 @@
+[
+  {
+    "id": "f1000000-0000-4000-8000-000000000001",
+    "t": "2026-03-01T09:00:00.000Z",
+    "usuarioId": "00000000-0000-0000-0000-0000000000aa",
+    "usuario": "Socio Histórico",
+    "expedienteId": "e0000000-0000-4000-8000-000000000201",
+    "fase": "medición",
+    "tipo": "directa",
+    "minutos": 90,
+    "nota": "Visita de obra",
+    "creadoEn": "2026-03-01T09:00:00.000Z"
+  },
+  {
+    "id": "f1000000-0000-4000-8000-000000000002",
+    "t": "2026-03-01T10:00:00.000Z",
+    "usuario": "Socio Histórico",
+    "expedienteId": null,
+    "fase": null,
+    "tipo": "estructural",
+    "minutos": 0,
+    "nota": null,
+    "creadoEn": "2026-03-01T10:00:00.000Z"
+  },
+  {
+    "id": "f1000000-0000-4000-8000-000000000003",
+    "t": "2026-03-01T11:00:00.000Z",
+    "usuario": "Socio Histórico",
+    "expedienteId": "e0000000-0000-4000-8000-000000009999",
+    "fase": "proyecto",
+    "tipo": "directa",
+    "minutos": 30,
+    "nota": "Expediente desconocido"
+  },
+  {
+    "id": "f1000000-0000-4000-8000-000000000004",
+    "t": "2026-03-01T12:00:00.000Z",
+    "usuario": "Socio Histórico",
+    "expedienteId": null,
+    "fase": "general",
+    "tipo": "estructural",
+    "minutos": "no-es-un-numero",
+    "nota": ""
+  }
+]

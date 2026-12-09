@@ -1,0 +1,23 @@
+[
+  {
+    "id": "d0000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-01-09T10:00:00.000Z",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231",
+    "fecha": "2026-01-09",
+    "tipo": "visita",
+    "participantes": "Dirección y constructora",
+    "resumen": "Acta sintética de visita"
+  },
+  {
+    "id": "d0000000-0000-4000-8000-00000000e232",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e232",
+    "fecha": "2026-01-10",
+    "tipo": "reunión",
+    "resumen": "Segunda acta sintética"
+  },
+  {
+    "id": "d0000000-0000-4000-8000-00000000e239",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231",
+    "fecha": "2026-01-11"
+  }
+]

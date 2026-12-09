@@ -1,0 +1,59 @@
+{
+  "id": "90000000-0000-4000-8000-00000000e231",
+  "asiento": "IMP-E23",
+  "nombre": "Proyecto sintético con PNG",
+  "escala": 0.01,
+  "sistema": "m",
+  "pagina": 1,
+  "zona": "Planta sintética",
+  "items": [
+    {
+      "id": "11000000-0000-4000-8000-00000000e231",
+      "tipo": "longitud",
+      "etiqueta": "Muro sintético",
+      "puntos": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 400,
+          "y": 0
+        }
+      ],
+      "precio": 10,
+      "desperdicio": 5,
+      "origen": "manual",
+      "confianza": 0.9,
+      "creadoEn": "2026-04-06T08:00:00.000Z",
+      "pagina": 1
+    },
+    {
+      "id": "11000000-0000-4000-8000-00000000e239",
+      "tipo": "invalido",
+      "etiqueta": "Medición rota",
+      "puntos": [],
+      "precio": 0,
+      "desperdicio": 0,
+      "origen": "manual",
+      "confianza": null,
+      "creadoEn": "2026-04-06T08:00:00.000Z",
+      "pagina": 1
+    }
+  ],
+  "plano": {
+    "archivo": "plano-a.png",
+    "tipo": "image/png",
+    "original": "plano-a.png"
+  },
+  "comprobaciones": [],
+  "conversacion": [
+    {
+      "rol": "user",
+      "texto": "hola sintético"
+    }
+  ],
+  "coordinaciones": [],
+  "creadoEn": "2026-04-06T08:00:00.000Z",
+  "actualizadoEn": "2026-04-06T08:05:00.000Z"
+}

@@ -1,0 +1,67 @@
+{
+  "nota": "Registro saneado de subencargados (Anexo I del contrato). Solo proveedor, servicio, ubicación, garantía EEE, compromiso de no entrenamiento y estado de autorización. Sin claves, URLs internas ni datos personales. Se revisa en cada cierre de paquete.",
+  "subencargados": [
+    {
+      "proveedor": "Hetzner (VPS producción)",
+      "servicio": "Hosting del servidor",
+      "ubicacion": "Falkenstein, Alemania (EEE)",
+      "eee": true,
+      "no_entrenamiento": "n/a (no procesa datos con IA)",
+      "autorizacion": "pendiente de firma del estudio"
+    },
+    {
+      "proveedor": "Cloudflare (túnel)",
+      "servicio": "CDN y proxy de acceso",
+      "ubicacion": "Global (edge en EEE disponible)",
+      "eee": "parcial",
+      "no_entrenamiento": "n/a",
+      "autorizacion": "pendiente de firma del estudio"
+    },
+    {
+      "proveedor": "OpenRouter",
+      "servicio": "Pasarela de modelos de IA",
+      "ubicacion": "EE. UU. (los proveedores subyacentes varían)",
+      "eee": false,
+      "no_entrenamiento": "provider.data_collection: 'deny' activo en todas las llamadas",
+      "autorizacion": "PENDIENTE: requiere autorización escrita del estudio (cl. 8.2)"
+    },
+    {
+      "proveedor": "Anthropic (vía OpenRouter)",
+      "servicio": "LLM copiloto y organización",
+      "ubicacion": "EE. UU.",
+      "eee": false,
+      "no_entrenamiento": "OpenRouter deny + política de no entrenamiento de Anthropic API",
+      "autorizacion": "PENDIENTE"
+    },
+    {
+      "proveedor": "xAI (vía OpenRouter)",
+      "servicio": "LLM investigación web/X",
+      "ubicacion": "EE. UU.",
+      "eee": false,
+      "no_entrenamiento": "OpenRouter deny",
+      "autorizacion": "PENDIENTE"
+    },
+    {
+      "proveedor": "Google (vía OpenRouter)",
+      "servicio": "LLM visión (automedición)",
+      "ubicacion": "EE. UU.",
+      "eee": false,
+      "no_entrenamiento": "OpenRouter deny",
+      "autorizacion": "PENDIENTE"
+    },
+    {
+      "proveedor": "xAI (cuenta SuperGrok de los bots)",
+      "servicio": "App Grok Bot (agentes de escritorio)",
+      "ubicacion": "EE. UU.",
+      "eee": false,
+      "no_entrenamiento": "VERIFICAR: desactivar entrenamiento en la configuración de la cuenta",
+      "autorizacion": "PENDIENTE: confirmar por escrito"
+    }
+  ],
+  "guardia_eee": {
+    "variable": "IA_SOLO_EEE",
+    "alias_legacy": "OBRA_IA_SOLO_EEE",
+    "por_defecto": false,
+    "nota": "Si se activa, solo se permiten llamadas a proveedores marcados eee:true. 'parcial' no cuenta. Sin registro legible, fail-closed."
+  }
+}

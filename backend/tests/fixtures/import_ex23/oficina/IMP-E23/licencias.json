@@ -1,0 +1,24 @@
+[
+  {
+    "id": "a1000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-01-12T10:00:00.000Z",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231",
+    "tramite": "Licencia de obra sintética",
+    "organismo": "Ayuntamiento Ficción",
+    "fechaSolicitud": "2026-01-12",
+    "refExpediente": "LIC-23-001",
+    "estado": "en tramitación"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-00000000e232",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e232",
+    "tramite": "Licencia de actividad sintética",
+    "organismo": "Comunidad Ficción",
+    "estado": "concedida"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-00000000e239",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231",
+    "organismo": "Sin trámite"
+  }
+]

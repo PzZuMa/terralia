@@ -1,0 +1,23 @@
+{
+  "consultas": [
+    {
+      "id": "a9000000-0000-4000-8000-00000000e231",
+      "t": "2026-04-02T09:00:00.000Z",
+      "usuario": "Usuario Sintético",
+      "pregunta": "¿Qué documentación falta?",
+      "respuesta": "Respuesta sintética.",
+      "fuentes": ["Fuente sintética"],
+      "valoracion": 4.5,
+      "minutosAhorrados": 30
+    },
+    {
+      "usuario": "Usuario Sintético",
+      "pregunta": "Consulta sin id"
+    }
+  ],
+  "pronunciamiento": {
+    "decision": "GO CON AJUSTES",
+    "fecha": "2026-04-02T10:00:00.000Z",
+    "por": "Dirección Sintética"
+  }
+}

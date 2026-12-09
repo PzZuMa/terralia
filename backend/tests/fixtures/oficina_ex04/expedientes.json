@@ -1,0 +1,22 @@
+[
+  {
+    "id": "e0000000-0000-4000-8000-000000000001",
+    "creadoEn": "2026-01-03T11:00:00.000Z",
+    "ref": "2026-001",
+    "titulo": "Rehabilitación fachada",
+    "clienteId": "c0000000-0000-4000-8000-000000000001",
+    "direccion": "C/ Mayor 1",
+    "municipio": "Vélez-Málaga",
+    "tipo": "reforma",
+    "estado": "en obra",
+    "honorarios": 20000,
+    "notas": "Pactados por fases"
+  },
+  {
+    "id": "e0000000-0000-4000-8000-000000000002",
+    "creadoEn": "2026-01-04T12:15:00.000Z",
+    "ref": "2026-002",
+    "titulo": "Informe sin cliente",
+    "honorarios": 1500.5
+  }
+]

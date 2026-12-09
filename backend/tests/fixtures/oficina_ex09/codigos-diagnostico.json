@@ -1,0 +1,6 @@
+{
+  "codigos": [
+    {"codigo": "DIAG-IMP-1111", "empresa": "Import Alfa", "rol": "empresa"},
+    {"codigo": "DIAG-IMP-ADMIN", "empresa": "administrador", "rol": "admin"}
+  ]
+}

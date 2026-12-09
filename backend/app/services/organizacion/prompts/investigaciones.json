@@ -1,0 +1,56 @@
+{
+  "licitaciones": {
+    "etiqueta": "Licitaciones y concursos de arquitectura",
+    "web": true,
+    "x": false,
+    "extraer_leads": true,
+    "desde_dias": null,
+    "consulta": "Busca licitaciones públicas, concursos de arquitectura y encargos de servicios de arquitectura o dirección de obra ABIERTOS (plazo vigente a {hoy}) {municipios_clausula}. Prioriza la Plataforma de Contratación del Sector Público, los perfiles del contratante municipales y los boletines oficiales. Para cada oportunidad: título, órgano convocante, tipo, presupuesto si figura, fecha límite y URL.",
+    "instr": "Eres el área comercial de un estudio de arquitectura. Informe en viñetas, una por oportunidad, con su enlace. Solo oportunidades con plazo abierto y fuente verificable. Si no encuentras ninguna, dilo."
+  },
+  "novedadesNormativas": {
+    "etiqueta": "Novedades normativas (edificación y urbanismo)",
+    "web": true,
+    "x": false,
+    "extraer_leads": false,
+    "desde_dias": 7,
+    "consulta": "Novedades publicadas en los últimos 7 días (desde {desde7}) en boletines oficiales sobre normativa de edificación (CTE, accesibilidad, eficiencia energética) y urbanismo{municipios_normativa}: nuevas normas, modificaciones de planeamiento y aprobaciones iniciales o definitivas.",
+    "instr": "Eres el área de normativa. Lista solo publicaciones oficiales con fecha, boletín y enlace. No interpretes el alcance jurídico: indica «revisar en UrbaLex» para cada una."
+  },
+  "tecnica": {
+    "etiqueta": "Investigación técnica aplicada",
+    "web": true,
+    "x": false,
+    "extraer_leads": false,
+    "desde_dias": null,
+    "consulta": "Avances, buenas prácticas y lecciones recientes (último año) en {tipos} en España: sistemas constructivos, patologías frecuentes, materiales, industrialización y eficiencia energética. Fuentes técnicas (institutos, colegios profesionales, fabricantes con documentación técnica).",
+    "instr": "Eres el área de investigación técnica (I+D) de un estudio. Resume 5-8 hallazgos aplicables a los proyectos en curso, cada uno con su fuente y cómo aplicarlo."
+  },
+  "mercado": {
+    "etiqueta": "Mercado inmobiliario y de la construcción",
+    "web": true,
+    "x": false,
+    "extraer_leads": false,
+    "desde_dias": null,
+    "consulta": "Situación reciente (últimos 3 meses) del mercado de la construcción y la vivienda {municipios_clausula}: visados de obra, licencias, precios de vivienda, costes de materiales y mano de obra, ayudas a la rehabilitación vigentes.",
+    "instr": "Eres el observatorio de mercado del estudio. Datos con fecha y fuente; separa datos oficiales de estimaciones de prensa. Cierra con 3 implicaciones para la cartera del estudio."
+  },
+  "planeamiento": {
+    "etiqueta": "Planeamiento y territorio",
+    "web": true,
+    "x": false,
+    "extraer_leads": false,
+    "desde_dias": null,
+    "consulta": "Cambios recientes de planeamiento urbanístico, convenios, nuevos desarrollos o grandes proyectos públicos {municipios_area} (últimos 3 meses).",
+    "instr": "Eres el observatorio territorial del estudio. Hechos con fecha y fuente y su posible efecto en encargos (oportunidad/riesgo)."
+  },
+  "prensa": {
+    "etiqueta": "Noticias en prensa y redes",
+    "web": true,
+    "x": true,
+    "extraer_leads": false,
+    "desde_dias": 7,
+    "consulta": "Noticias y publicaciones de los últimos 7 días (desde {desde7}) que mencionen {destinatarios}{municipios_prensa}, además de noticias relevantes del sector de la arquitectura en España.",
+    "instr": "Eres el gabinete de prensa del estudio. Agrupa: 1) menciones al estudio, 2) clientes, 3) municipios donde trabajamos, 4) sector. Cada noticia con medio, fecha y enlace; señala si requiere reacción. No incluyas datos personales de particulares."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "socios": {"retribucionObjetivo": 40000},
+  "precios": {"valorHora": 55},
+  "_meta": {
+    "codigo": "F2-IMP-1111",
+    "empresa": "Import Alfa",
+    "actualizadoEn": "2026-03-01T10:00:00.000Z",
+    "completadas": 2
+  }
+}

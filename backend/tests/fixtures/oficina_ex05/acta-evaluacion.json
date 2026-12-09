@@ -1,0 +1,29 @@
+{
+  "consultas": [
+    {
+      "id": "f0000000-0000-4000-8000-000000000001",
+      "t": "2026-08-01T10:00:00Z",
+      "usuario": "Socio",
+      "pregunta": "¿Qué DSO tenemos?",
+      "respuesta": "18 días",
+      "fuentes": ["informe"],
+      "valoracion": 4,
+      "minutosAhorrados": 15
+    },
+    {
+      "id": "f0000000-0000-4000-8000-000000000002",
+      "t": "2026-08-02T10:00:00Z",
+      "usuario": "Socio",
+      "pregunta": "¿Otra consulta?",
+      "respuesta": "Sí",
+      "fuentes": [],
+      "valoracion": null,
+      "minutosAhorrados": 5
+    }
+  ],
+  "pronunciamiento": {
+    "decision": "GO CON AJUSTES",
+    "fecha": "2026-08-03T10:00:00Z",
+    "por": "Socio"
+  }
+}

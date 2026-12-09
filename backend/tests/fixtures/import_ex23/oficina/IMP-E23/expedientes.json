@@ -1,0 +1,35 @@
+[
+  {
+    "id": "e0000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-01-03T10:00:00.000Z",
+    "ref": "EXP-23-001",
+    "titulo": "Expediente sintético principal",
+    "clienteId": "c0000000-0000-4000-8000-00000000e231",
+    "direccion": "C/ Ficción 23",
+    "municipio": "Municipio Ficción",
+    "tipo": "proyecto",
+    "estado": "abierto",
+    "honorarios": 12000.5,
+    "notas": "Dato de prueba"
+  },
+  {
+    "id": "e0000000-0000-4000-8000-00000000e232",
+    "creadoEn": "2026-01-04T10:00:00.000Z",
+    "ref": "EXP-23-002",
+    "titulo": "Expediente sintético secundario",
+    "municipio": "Otro Municipio",
+    "estado": "en curso"
+  },
+  {
+    "id": "e0000000-0000-4000-8000-00000000e233",
+    "ref": "EXP-23-003",
+    "titulo": "Expediente con cliente de otro formato",
+    "clienteId": "legacy-cliente-sin-uuid"
+  },
+  {
+    "id": "e0000000-0000-4000-8000-00000000e234",
+    "ref": "EXP-23-004",
+    "titulo": "Expediente con cliente inexistente",
+    "clienteId": "c0000000-0000-4000-8000-000000009999"
+  }
+]

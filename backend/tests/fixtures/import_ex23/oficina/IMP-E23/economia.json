@@ -1,0 +1,68 @@
+{
+  "anyo": 2026,
+  "reglas": {
+    "ssPct": 0.32,
+    "fraccionDGSocios": 0.3333333333
+  },
+  "equipo": [
+    {
+      "id": "p1",
+      "rol": "Socio Sintético",
+      "categoria": "socio",
+      "brutoAnual": 30000,
+      "horasAnio": 1800,
+      "bonificacion": 0
+    }
+  ],
+  "ventas": [
+    {
+      "linea": "Proyectos",
+      "nombre": "Línea sintética",
+      "contratado": 100000,
+      "enGestion": 20000,
+      "pctExito": 50
+    }
+  ],
+  "presupuesto": [
+    {
+      "grupo": "A",
+      "cuenta": "705",
+      "concepto": "Proyectos",
+      "importe": 100000
+    }
+  ],
+  "tesoreria": {
+    "gastos": [
+      {
+        "nombre": "Alquiler",
+        "meses": [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+      }
+    ],
+    "ingresos": [
+      {
+        "nombre": "Cliente Sintético",
+        "meses": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    ]
+  },
+  "honorarios": {
+    "porcentajes": {
+      "cd": 40,
+      "ce": 30,
+      "bb": 30
+    },
+    "fases": [
+      {
+        "nombre": "Anteproyecto",
+        "semanas": 2,
+        "lineas": []
+      }
+    ]
+  },
+  "propuesta": {
+    "exclusiones": "Texto sintético",
+    "formaPago": "Texto sintético",
+    "validez": "Un mes",
+    "observaciones": "Ninguna"
+  }
+}

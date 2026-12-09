@@ -1,0 +1,25 @@
+# Secretos: nunca deben entrar en la imagen
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencias locales
+frontend/node_modules/
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+
+# Build y caches
+frontend/dist/
+frontend/.vite/
+.pytest_cache/
+.ruff_cache/
+
+# Datos y logs
+*.log
+*.dump
+data/
+backend/data/
+backups/
+
+# Referencia histórica: nunca entra en las imágenes

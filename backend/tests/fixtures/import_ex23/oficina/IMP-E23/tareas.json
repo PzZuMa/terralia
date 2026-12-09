@@ -1,0 +1,22 @@
+[
+  {
+    "id": "a2000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-01-13T10:00:00.000Z",
+    "titulo": "Tarea heredada hecha",
+    "hecha": true,
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231",
+    "notas": "Conserva el booleano antiguo"
+  },
+  {
+    "id": "a2000000-0000-4000-8000-00000000e232",
+    "titulo": "Tarea sintética en curso",
+    "estado": "en curso",
+    "vence": "2026-02-15",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e232"
+  },
+  {
+    "id": "a2000000-0000-4000-8000-00000000e239",
+    "titulo": "",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231"
+  }
+]

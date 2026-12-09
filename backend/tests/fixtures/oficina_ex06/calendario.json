@@ -1,0 +1,11 @@
+{
+  "IMP-E6": {
+    "clave": "clave-fixture-e6",
+    "revocada": false,
+    "creadoEn": "2026-01-01T00:00:00Z"
+  },
+  "OTRO-ASIENTO": {
+    "clave": "clave-de-otro",
+    "revocada": false
+  }
+}

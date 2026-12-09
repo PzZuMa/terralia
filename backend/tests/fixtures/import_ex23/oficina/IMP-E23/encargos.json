@@ -1,0 +1,27 @@
+[
+  {
+    "id": "f0000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-01-05T10:00:00.000Z",
+    "titulo": "Encargo sintético adjudicado",
+    "cliente": "Cliente Sintético",
+    "tipo": "licitación",
+    "importe": 45000.25,
+    "probabilidad": 80,
+    "fecha": "2026-02-01",
+    "estado": "adjudicado",
+    "notas": "Prueba"
+  },
+  {
+    "id": "f0000000-0000-4000-8000-00000000e232",
+    "titulo": "Encargo sintético en estudio",
+    "importe": 1000,
+    "probabilidad": 25,
+    "fecha": "2026-03-01",
+    "estado": "lead"
+  },
+  {
+    "id": "f0000000-0000-4000-8000-00000000e239",
+    "titulo": "Encargo con importe no finito",
+    "importe": "NaN"
+  }
+]

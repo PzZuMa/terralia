@@ -1,0 +1,17 @@
+[
+  {
+    "id": "a3000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-01-14T10:00:00.000Z",
+    "fecha": "2026-01-14",
+    "ambito": "estructura",
+    "titulo": "Lección sintética",
+    "detalle": "Comprobar el replanteo antes de hormigonar.",
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231",
+    "aplicada": false
+  },
+  {
+    "id": "a3000000-0000-4000-8000-00000000e239",
+    "fecha": "2026-01-14",
+    "titulo": "Lección sin detalle"
+  }
+]

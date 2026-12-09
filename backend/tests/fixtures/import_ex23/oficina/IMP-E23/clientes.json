@@ -1,0 +1,29 @@
+[
+  {
+    "id": "c0000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-01-01T10:00:00.000Z",
+    "actualizadoEn": "2026-01-02T10:00:00.000Z",
+    "nombre": "Comunidad Simulada 23",
+    "nif": "B-00000023",
+    "contacto": "Contacto Sintético",
+    "telefono": "600 000 023",
+    "email": "sintetico23@example.test",
+    "direccion": "C/ Ficción 23",
+    "notas": "<b>dato sintético</b>"
+  },
+  {
+    "id": "c0000000-0000-4000-8000-00000000e232",
+    "creadoEn": "2026-01-01T11:00:00.000Z",
+    "nombre": "Comunidad Simulada 23"
+  },
+  {
+    "id": "legacy-cliente-sin-uuid",
+    "creadoEn": "2026-01-02T09:30:00.000Z",
+    "nombre": "Cliente Histórico Sin UUID"
+  },
+  {
+    "id": "c0000000-0000-4000-8000-00000000e239",
+    "nombre": "   ",
+    "email": "invalido@example.test"
+  }
+]

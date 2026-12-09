@@ -1,0 +1,20 @@
+{
+  "id": "90000000-0000-4000-8000-00000000e235",
+  "asiento": "IMP-E23",
+  "nombre": "Proyecto sintético con plano ausente",
+  "escala": null,
+  "sistema": "m",
+  "pagina": 1,
+  "zona": "",
+  "items": [],
+  "plano": {
+    "archivo": "no-existe.png",
+    "tipo": "image/png",
+    "original": "no-existe.png"
+  },
+  "comprobaciones": [],
+  "conversacion": [],
+  "coordinaciones": [],
+  "creadoEn": "2026-04-10T08:00:00.000Z",
+  "actualizadoEn": "2026-04-10T08:00:00.000Z"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "33333333-3333-4333-8333-333333333333",
+  "asiento": "IMP-E11",
+  "nombre": "Proyecto con DXF ajeno",
+  "items": [],
+  "plano": {"archivo": "ajeno.dxf", "tipo": "application/dxf", "original": "ajeno.dxf"},
+  "creadoEn": "2026-10-20T10:02:00.000Z",
+  "actualizadoEn": "2026-10-20T10:07:00.000Z"
+}

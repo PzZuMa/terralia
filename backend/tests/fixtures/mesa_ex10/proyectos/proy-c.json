@@ -1,0 +1,33 @@
+{
+  "id": "legacy-proyecto-c",
+  "asiento": "IMP-E10",
+  "nombre": "Sin plano válido",
+  "escala": null,
+  "sistema": "m",
+  "pagina": 1,
+  "zona": "",
+  "items": [
+    {
+      "id": "sin-uuid",
+      "tipo": "recuento",
+      "etiqueta": "Puerta",
+      "puntos": [
+        {
+          "x": 10,
+          "y": 10
+        }
+      ],
+      "precio": 0,
+      "desperdicio": 0,
+      "origen": "manual",
+      "confianza": null,
+      "creadoEn": "2026-01-02T03:04:05.000Z",
+      "pagina": 1
+    }
+  ],
+  "plano": {
+    "archivo": "plano-malo.png",
+    "tipo": "image/png",
+    "original": "malo.png"
+  }
+}

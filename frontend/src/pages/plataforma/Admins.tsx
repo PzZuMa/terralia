@@ -1,0 +1,282 @@
+import { useState, type FormEvent } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Plus, ShieldCheck } from "lucide-react";
+
+import { crearAdmin, listarAdmins } from "@/api/admins";
+import { mensajeErrorPlataforma } from "@/api/errores";
+import { Modal } from "@/components/Modal";
+import type { AdminPlataforma } from "@/types/plataforma";
+
+import { GestionAdmin } from "./GestionAdmin";
+
+interface FormAlta {
+  email: string;
+  fullName: string;
+  password: string;
+}
+
+const FORM_ALTA: FormAlta = { email: "", fullName: "", password: "" };
+
+export default function Admins() {
+  const queryClient = useQueryClient();
+  const [altaAbierta, setAltaAbierta] = useState(false);
+  const [form, setForm] = useState<FormAlta>(FORM_ALTA);
+  const [errorAlta, setErrorAlta] = useState<string | null>(null);
+  const [seleccionado, setSeleccionado] = useState<AdminPlataforma | null>(null);
+  const [mensaje, setMensaje] = useState<string | null>(null);
+
+  const consulta = useQuery({
+    queryKey: ["plataforma", "admins"],
+    queryFn: listarAdmins,
+  });
+
+  const invalidar = async () => {
+    await queryClient.invalidateQueries({ queryKey: ["plataforma", "admins"] });
+    await queryClient.invalidateQueries({ queryKey: ["plataforma", "estado"] });
+  };
+
+  const creacion = useMutation({
+    mutationFn: () =>
+      crearAdmin({
+        email: form.email,
+        full_name: form.fullName,
+        password: form.password,
+      }),
+    onSuccess: async (admin) => {
+      setForm(FORM_ALTA);
+      setErrorAlta(null);
+      setAltaAbierta(false);
+      setMensaje(`Administrador de plataforma creado: ${admin.email}.`);
+      await invalidar();
+    },
+    onError: (err) => setErrorAlta(mensajeErrorPlataforma(err)),
+  });
+
+  const abrirAlta = () => {
+    setForm(FORM_ALTA);
+    setErrorAlta(null);
+    setMensaje(null);
+    setAltaAbierta(true);
+  };
+
+  const enviarAlta = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setErrorAlta(null);
+    creacion.mutate();
+  };
+
+  return (
+    <section className="space-y-6">
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-semibold text-slate-950">
+            Admins de plataforma
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+            Cuentas con acceso al backoffice. No pertenecen a ningún estudio y
+            no entran en la oficina de ningún asiento.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={abrirAlta}
+          className="inline-flex items-center gap-2 rounded-md bg-slate-950 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+        >
+          <Plus className="h-4 w-4" />
+          Nuevo admin
+        </button>
+      </header>
+
+      {mensaje ? (
+        <p className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+          {mensaje}
+        </p>
+      ) : null}
+
+      <section className="rounded-lg border border-slate-200 bg-white shadow-sm">
+        <h2 className="border-b border-slate-200 px-5 py-3 text-lg font-semibold text-slate-950">
+          Cuentas de plataforma
+        </h2>
+        {consulta.isLoading ? (
+          <p className="px-5 py-4 text-sm text-slate-500">
+            Cargando administradores…
+          </p>
+        ) : null}
+        {consulta.isError ? (
+          <p className="px-5 py-4 text-sm text-red-700">
+            {mensajeErrorPlataforma(consulta.error)}
+          </p>
+        ) : null}
+        {consulta.data ? (
+          <table
+            className="min-w-full divide-y divide-slate-200 text-sm"
+            data-testid="admins-tabla"
+          >
+            <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+              <tr>
+                <th className="px-5 py-3">Email</th>
+                <th className="px-5 py-3">Código</th>
+                <th className="px-5 py-3">Nombre</th>
+                <th className="px-5 py-3">Estado</th>
+                <th className="px-5 py-3">Último acceso</th>
+                <th className="px-5 py-3" />
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {consulta.data.map((admin) => (
+                <tr key={admin.id}>
+                  <td className="px-5 py-3 font-medium text-slate-900">
+                    <span className="inline-flex items-center gap-2">
+                      <ShieldCheck className="h-4 w-4 text-slate-500" />
+                      {admin.email}
+                    </span>
+                  </td>
+                  <td className="px-5 py-3">
+                    <code className="select-all font-mono text-xs text-slate-600">
+                      {admin.codigo ?? "—"}
+                    </code>
+                  </td>
+                  <td className="px-5 py-3 text-slate-700">
+                    {admin.full_name}
+                  </td>
+                  <td className="px-5 py-3">
+                    <span
+                      className={
+                        admin.is_active
+                          ? "rounded-full bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700"
+                          : "rounded-full bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600"
+                      }
+                    >
+                      {admin.is_active ? "Activo" : "Inactivo"}
+                    </span>
+                  </td>
+                  <td className="px-5 py-3 text-slate-500">
+                    {admin.last_login
+                      ? new Date(admin.last_login).toLocaleString("es-ES")
+                      : "Nunca"}
+                  </td>
+                  <td className="px-5 py-3 text-right">
+                    <button
+                      type="button"
+                      onClick={() => setSeleccionado(admin)}
+                      className="font-medium text-slate-900 underline-offset-2 hover:underline"
+                    >
+                      Gestionar
+                    </button>
+                  </td>
+                </tr>
+              ))}
+              {consulta.data.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="px-5 py-4 text-sm text-slate-500">
+                    No hay cuentas de plataforma.
+                  </td>
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
+        ) : null}
+      </section>
+
+      {altaAbierta ? (
+        <Modal
+          titulo="Nuevo admin de plataforma"
+          descripcion="La cuenta tendrá acceso al backoffice y no pertenecerá a ningún estudio."
+          onClose={() => setAltaAbierta(false)}
+        >
+          <form
+            onSubmit={enviarAlta}
+            className="space-y-4"
+            data-testid="form-nuevo-admin"
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-1 block text-sm font-medium text-slate-700">
+                  Email
+                </span>
+                <input
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(event) =>
+                    setForm({ ...form, email: event.target.value })
+                  }
+                  className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-sm font-medium text-slate-700">
+                  Nombre completo
+                </span>
+                <input
+                  required
+                  value={form.fullName}
+                  onChange={(event) =>
+                    setForm({ ...form, fullName: event.target.value })
+                  }
+                  className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                />
+              </label>
+              <div className="sm:col-span-2">
+                <label className="block">
+                  <span className="mb-1 block text-sm font-medium text-slate-700">
+                    Contraseña inicial
+                  </span>
+                  <input
+                    type="password"
+                    required
+                    minLength={12}
+                    value={form.password}
+                    onChange={(event) =>
+                      setForm({ ...form, password: event.target.value })
+                    }
+                    aria-describedby="admin-password-ayuda"
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </label>
+                <span
+                  id="admin-password-ayuda"
+                  className="mt-1 block text-xs text-slate-500"
+                >
+                  Mínimo 12 caracteres y máximo 72 bytes.
+                </span>
+              </div>
+            </div>
+
+            {errorAlta ? (
+              <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+                {errorAlta}
+              </p>
+            ) : null}
+
+            <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
+              <button
+                type="button"
+                onClick={() => setAltaAbierta(false)}
+                className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                disabled={creacion.isPending}
+                className="rounded-md bg-slate-950 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+              >
+                {creacion.isPending ? "Creando…" : "Crear admin"}
+              </button>
+            </div>
+          </form>
+        </Modal>
+      ) : null}
+
+      {seleccionado ? (
+        <GestionAdmin
+          key={seleccionado.id}
+          admin={seleccionado}
+          onChanged={invalidar}
+          onClose={() => setSeleccionado(null)}
+        />
+      ) : null}
+    </section>
+  );
+}

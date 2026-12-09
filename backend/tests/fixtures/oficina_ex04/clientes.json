@@ -1,0 +1,18 @@
+[
+  {
+    "id": "c0000000-0000-4000-8000-000000000001",
+    "creadoEn": "2026-01-01T10:00:00.000Z",
+    "nombre": "Comunidad Mar 3",
+    "nif": "B-12345678",
+    "contacto": "Ana Pérez",
+    "telefono": "600 111 222",
+    "email": "c@x.es",
+    "direccion": "C/ Mar 3, 12",
+    "notas": "<b>Cliente histórico</b>"
+  },
+  {
+    "id": "c0000000-0000-4000-8000-000000000002",
+    "creadoEn": "2026-01-02T09:30:00.000Z",
+    "nombre": "comunidad mar 3"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "a5000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-02-01T10:00:00.000Z",
+    "fecha": "2026-02-01",
+    "tipo": "gasto",
+    "categoria": "software/suscripciones",
+    "concepto": "Cuota sintética de software",
+    "importe": 49.9,
+    "expedienteId": "e0000000-0000-4000-8000-00000000e231"
+  },
+  {
+    "id": "a5000000-0000-4000-8000-00000000e239",
+    "fecha": "2026-02-01",
+    "tipo": "gasto",
+    "importe": 10
+  }
+]

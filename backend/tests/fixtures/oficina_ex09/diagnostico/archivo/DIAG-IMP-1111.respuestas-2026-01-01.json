@@ -1,0 +1,9 @@
+{
+  "empresa": {"nombre": "Import Alfa", "personas": 2},
+  "_meta": {
+    "codigo": "DIAG-IMP-1111",
+    "empresa": "Import Alfa",
+    "actualizadoEn": "2026-01-01T10:00:00.000Z",
+    "completadas": 1
+  }
+}

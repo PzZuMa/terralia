@@ -1,0 +1,1083 @@
+{
+  "Panel": [
+    {
+      "id": "parte-dia",
+      "nombre": "Parte del día ⇢",
+      "desc": "Prioriza lo urgente de hoy y lo deja en tareas.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Redacta el parte del día en el texto (1) lo que hay que hacer HOY, 2) riesgos de la semana, 3) dinero en juego y propón las tareas de HOY (máx. 5, titulo imperativo, ordenadas por impacto y plazo). Usa solo los HECHOS; expedienteId solo si aparece en DATOS."
+    },
+    {
+      "id": "riesgos",
+      "nombre": "Mapa de riesgos ⇢",
+      "desc": "Riesgos con evidencia, y su acción preventiva en tareas.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Identifica los riesgos operativos en el texto (plazo, cobro, tramitación, responsabilidad civil, carga de trabajo): cada uno con evidencia concreta de HECHOS, impacto y acción preventiva. Sin riesgos inventados. Propón UNA tarea por acción preventiva (titulo imperativo, notas con la evidencia que la motiva)."
+    },
+    {
+      "id": "plan-semana",
+      "nombre": "Plan semanal → tareas",
+      "desc": "Convierte los pendientes en tareas fechadas para esta semana.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Propón entre 3 y 8 tareas concretas para esta semana a partir de vencidas, cobros pendientes, trámites atascados y expedientes sin acta. Fecha \"vence\" dentro de los próximos 7 días (YYYY-MM-DD). Usa expedienteId solo si aparece en DATOS."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Clientes": [
+    {
+      "id": "ficha-relacion",
+      "nombre": "Ficha de relación",
+      "ref": "clientes",
+      "desc": "Situación del cliente: encargos, facturación, pendientes y próximos pasos.",
+      "instr": "Haz una ficha ejecutiva del cliente: relación actual, estado económico (cifras de HECHOS), riesgos y 3 próximos pasos comerciales o de servicio."
+    },
+    {
+      "id": "email-cliente",
+      "nombre": "Redactar email ⇢",
+      "ref": "clientes",
+      "entrada": {
+        "etiqueta": "Motivo del email",
+        "ph": "p. ej. recordar documentación pendiente para la licencia",
+        "req": true
+      },
+      "salida": "propuesta",
+      "col": "tareas",
+      "desc": "Borrador de correo + tarea de seguimiento.",
+      "instr": "Redacta un email breve (asunto + cuerpo) y propón UNA tarea de seguimiento con titulo \"Enviar: <asunto>\" y notas con el cuerpo del email. Si mencionas importes o fechas, solo los de HECHOS."
+    },
+    {
+      "id": "calidad-datos",
+      "nombre": "Calidad de la cartera ⇢",
+      "desc": "Datos incompletos, duplicados y reactivación, en tareas.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Revisa la cartera en el texto (clientes con datos incompletos indicando qué falta, posibles duplicados, clientes sin actividad a reactivar) y propón las tareas de limpieza (una por cliente o grupo, titulo «Completar datos de <cliente>» / «Reactivar a <cliente>»). Solo clientes de HECHOS."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Encargos": [
+    {
+      "id": "convertir-ganado",
+      "nombre": "Convertir ganado → expediente",
+      "ref": "encargos",
+      "req": true,
+      "salida": "propuesta",
+      "col": "expedientes",
+      "desc": "Propone el expediente para el encargo ganado.",
+      "instr": "Propón UN expediente a partir del encargo ganado: ref AAAA-NNN, titulo igual, honorarios = importe del encargo (copiado, no inventado), estado \"en tramitación\", tipo según el encargo. Si el cliente no existe en DATOS, indícalo en el texto."
+    },
+    {
+      "id": "priorizar",
+      "nombre": "Priorizar pipeline ⇢",
+      "desc": "El esfuerzo comercial de la semana, en tareas.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Ordena los encargos en juego en el texto (prioridad comercial por ponderado, antigüedad y tipo; señala frías a recuperar o descartar) y propón UNA tarea por cada uno de los 5 primeros: titulo con la siguiente acción concreta, vence con la fecha sugerida (YYYY-MM-DD). Solo encargos de HECHOS."
+    },
+    {
+      "id": "go-nogo",
+      "nombre": "Go / No-go de concurso",
+      "entrada": {
+        "etiqueta": "Datos del concurso o encargo",
+        "ph": "título, convocante, presupuesto, plazo, requisitos de solvencia…",
+        "req": true
+      },
+      "desc": "Decide si presentarse con una matriz de criterios.",
+      "instr": "Evalúa si conviene presentarse con una matriz (encaje con la cartera, capacidad del equipo, probabilidad, coste de preparación, riesgo). Puntúa 1-5 cada criterio, justifica con lo aportado y concluye GO / NO-GO / GO CONDICIONADO. Lo que no se sepa, márcalo como dato a obtener."
+    },
+    {
+      "id": "carta-propuesta",
+      "nombre": "Carta de presentación ⇢",
+      "entrada": {
+        "etiqueta": "Encargo y enfoque",
+        "ph": "p. ej. rehabilitación de fachada para comunidad de propietarios",
+        "req": true
+      },
+      "salida": "propuesta",
+      "col": "tareas",
+      "desc": "Carta de presentación + tarea de envío.",
+      "instr": "Redacta la carta (máx. 300 palabras) y propón UNA tarea con titulo \"Enviar carta: <encargo>\" y notas con la carta completa. Sin importes."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Peritaciones": [
+    {
+      "id": "estructura-dictamen",
+      "nombre": "Estructurar dictamen",
+      "ref": "peritaciones",
+      "desc": "Índice razonado del informe pericial a partir de los hallazgos.",
+      "instr": "Propón la estructura del dictamen (objeto, antecedentes, metodología, inspección y hallazgos, análisis, conclusiones, anexos) rellenando cada apartado con lo que hay en DATOS y marcando [FALTA] lo que haya que obtener. Las conclusiones deben ser coherentes con los hallazgos; no afirmes causas que los datos no soporten."
+    },
+    {
+      "id": "hipotesis",
+      "nombre": "Hipótesis diferenciales",
+      "ref": "peritaciones",
+      "desc": "Causas posibles de la patología y cómo contrastarlas.",
+      "instr": "Plantea hipótesis diferenciales para la lesión descrita: para cada una, mecanismo, indicios que la apoyan o descartan con los datos actuales y ensayo/inspección para confirmarla. Presenta hipótesis, no diagnósticos."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Expedientes": [
+    {
+      "id": "rellenar-plantilla",
+      "nombre": "Rellenar plantilla ⇢",
+      "ref": "expedientes",
+      "req": true,
+      "entrada": {
+        "etiqueta": "Código de plantilla",
+        "ph": "P01, F0, F1...",
+        "req": true
+      },
+      "salida": "propuesta",
+      "col": "tareas",
+      "desc": "Rellena una ficha P01–F5 con los datos del expediente.",
+      "instr": "Rellena la plantilla indicada con los datos del expediente (DATOS). Copia las cifras tal cual, sin inventar. Los campos sin dato se marcan [SIN DATO]."
+    },
+    {
+      "id": "estado-expediente",
+      "nombre": "Estado del expediente",
+      "ref": "expedientes",
+      "req": true,
+      "desc": "Resumen 360º: obra, trámites, dinero y pendientes.",
+      "instr": "Redacta el estado del expediente para el técnico: situación, hitos recientes (órdenes/actas), tramitación, economía (cifras de HECHOS), pendientes y bloqueos. Termina con «Próximos 3 pasos»."
+    },
+    {
+      "id": "proximos-pasos",
+      "nombre": "Próximos pasos → tareas",
+      "ref": "expedientes",
+      "req": true,
+      "salida": "propuesta",
+      "col": "tareas",
+      "desc": "Genera las tareas que faltan para avanzar el expediente.",
+      "instr": "Propón entre 3 y 8 tareas concretas para avanzar este expediente según su tipo y estado (tramitación, documentación, visitas, cobros). Evita duplicar tareas abiertas que ya figuran. Fechas \"vence\" realistas en formato YYYY-MM-DD."
+    },
+    {
+      "id": "checklist-documental",
+      "nombre": "Checklist documental ⇢",
+      "ref": "expedientes",
+      "req": true,
+      "desc": "Documentos habituales; los que faltan, en tareas.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Elabora el checklist en el texto (documentación habitual para este tipo de expediente en España, marcando cuáles constan en DATOS; avisa de que depende del municipio y se verifica en la pestaña Normativa) y propón UNA tarea por documento que falte: titulo «Conseguir <documento>». Solo documentos del checklist, no inventados."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Ordenes": [
+    {
+      "id": "redactar-orden",
+      "nombre": "Redactar orden DF",
+      "ref": "expedientes",
+      "req": true,
+      "entrada": {
+        "etiqueta": "Notas de la visita",
+        "ph": "p. ej. armado de zapata Z3 sin separadores; retirar y recolocar antes de hormigonar",
+        "req": true
+      },
+      "salida": "propuesta",
+      "col": "ordenes",
+      "desc": "Convierte notas de obra en orden de la dirección facultativa.",
+      "instr": "Redacta UNA orden de la dirección facultativa a partir de las notas: lenguaje técnico, imperativo, claro y verificable (qué, quién, plazo, criterio de aceptación). Elige el tipo adecuado. Fecha de hoy salvo que las notas indiquen otra."
+    },
+    {
+      "id": "coherencia",
+      "nombre": "Coherencia del libro de órdenes ⇢",
+      "ref": "expedientes",
+      "desc": "Huecos e incoherencias, con la orden a emitir.",
+      "salida": "propuesta",
+      "col": "ordenes",
+      "instr": "Analiza la secuencia de órdenes en el texto (huecos e incoherencias de HECHOS) y propón las órdenes que convendría emitir: una por item, tipo y lenguaje de dirección facultativa (qué, quién, plazo, criterio de aceptación). Solo las respaldadas por HECHOS."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Certificaciones": [
+    {
+      "id": "control-cobros",
+      "nombre": "Control de cobros ⇢",
+      "desc": "Reclamaciones priorizadas, una tarea por certificación.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Prioriza la gestión de cobro en el texto (antigüedad e importe de HECHOS, numeraciones duplicadas si las hay) y propón UNA tarea por certificación pendiente: titulo «Reclamar certificación <número> (<acción>)», notas con la acción y el canal. Importes nunca en la tarea, solo en el texto."
+    },
+    {
+      "id": "recordatorio-cobro",
+      "nombre": "Recordatorio de cobro ⇢",
+      "ref": "expedientes",
+      "req": true,
+      "entrada": {
+        "etiqueta": "Tono",
+        "ph": "amable / firme / requerimiento formal",
+        "req": false
+      },
+      "salida": "propuesta",
+      "col": "tareas",
+      "desc": "Email de reclamación + tarea con el texto listo.",
+      "instr": "Redacta un email de recordatorio y propón UNA tarea con titulo \"Reclamar certificación <número>\" y notas con el texto completo. Importes solo de HECHOS."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Actas": [
+    {
+      "id": "acta-desde-notas",
+      "nombre": "Acta desde notas",
+      "ref": "expedientes",
+      "req": true,
+      "entrada": {
+        "etiqueta": "Notas de la reunión o visita",
+        "ph": "asistentes, temas tratados, acuerdos…",
+        "req": true
+      },
+      "salida": "propuesta",
+      "col": "actas",
+      "desc": "Estructura un acta formal a partir de notas sueltas.",
+      "instr": "Redacta UN acta formal: tipo, participantes y resumen estructurado (asuntos tratados · acuerdos · responsables · plazos). Fiel a las notas: no añadas acuerdos que no figuren."
+    },
+    {
+      "id": "compromisos",
+      "nombre": "Compromisos → tareas",
+      "ref": "expedientes",
+      "req": true,
+      "salida": "propuesta",
+      "col": "tareas",
+      "desc": "Extrae los compromisos de las actas como tareas.",
+      "instr": "Extrae de las actas del expediente los compromisos que corresponden al estudio y conviértelos en tareas (titulo imperativo, vence si el acta da plazo, notas con la fecha del acta de origen). No dupliques tareas ya abiertas."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Licencias": [
+    {
+      "id": "seguimiento",
+      "nombre": "Seguimiento de trámites ⇢",
+      "desc": "Qué trámite mover, con su tarea lista.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Analiza los trámites en el texto (atascados según días de HECHOS, gestión concreta en cada uno) y propón una tarea por trámite atascado: titulo «<gestión>: <trámite>» (p. ej. «Consultar estado: licencia obra menor»), notas con la gestión y a quién. Solo trámites de HECHOS."
+    },
+    {
+      "id": "escrito-subsanacion",
+      "nombre": "Escrito de subsanación ⇢",
+      "ref": "expedientes",
+      "req": true,
+      "entrada": {
+        "etiqueta": "Requerimiento recibido",
+        "ph": "pega o resume lo que pide el ayuntamiento",
+        "req": true
+      },
+      "salida": "propuesta",
+      "col": "tareas",
+      "desc": "Escrito de subsanación + tarea con plazo.",
+      "instr": "Redacta el escrito y propón UNA tarea con titulo \"Subsanar: <resumen>\" y notas con el escrito completo. Si el requerimiento menciona plazo, ponlo en vence."
+    },
+    {
+      "id": "tramites-necesarios",
+      "nombre": "Trámites necesarios",
+      "ref": "expedientes",
+      "req": true,
+      "salida": "propuesta",
+      "col": "licencias",
+      "desc": "Propone los trámites que faltan registrar para el expediente.",
+      "instr": "Según el tipo de expediente, propón los trámites administrativos habituales que aún no constan (licencia/declaración responsable, primera ocupación, comunicación de inicio, etc.) con estado \"pendiente de presentar\". Indica en notas que el procedimiento exacto depende del municipio y debe confirmarse."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Tareas": [
+    {
+      "id": "planificar-semana",
+      "nombre": "Planificar la semana ⇢",
+      "desc": "Agenda por días y tareas refechadas.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Construye la agenda de lunes a viernes en el texto (vencidas primero, agrupadas por expediente para minimizar desplazamientos, sobrecarga señalada) y propón UNA tarea «Ejecutar plan de la semana del <lunes>» con la agenda completa en notas. Fechas YYYY-MM-DD reales."
+    },
+    {
+      "id": "desglosar",
+      "nombre": "Desglosar tarea",
+      "entrada": {
+        "etiqueta": "Tarea grande a desglosar",
+        "ph": "p. ej. preparar proyecto básico de la vivienda unifamiliar",
+        "req": true
+      },
+      "ref": "expedientes",
+      "salida": "propuesta",
+      "col": "tareas",
+      "desc": "Divide un trabajo grande en tareas accionables.",
+      "instr": "Divide el trabajo en 4-10 tareas accionables y secuenciadas (titulo imperativo, notas con el entregable). Propón fechas \"vence\" escalonadas desde hoy."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Honorarios": [
+    {
+      "id": "argumentario",
+      "nombre": "Argumentario de honorarios",
+      "ref": "honorarios",
+      "desc": "Cómo defender la propuesta ante el cliente.",
+      "instr": "Prepara el argumentario para defender la propuesta: valor del servicio, desglose de esfuerzo (horas y €/h de HECHOS), qué incluye/excluye, y respuestas a 4 objeciones típicas de precio. Indica el suelo de negociación como límite interno, no como argumento al cliente."
+    },
+    {
+      "id": "revision",
+      "nombre": "Revisión de rentabilidad ⇢",
+      "desc": "Propuestas bajo rentabilidad, con su acción.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Revisa las propuestas en el texto (beneficio bruto %, €/h efectivo y tasa de aceptación de HECHOS; señala las de zona de pérdidas y qué ajustar sin bajar precio) y propón las tareas accionables: «Renegociar alcance de <expediente>», «Revisar criterios de aceptación de <tipo>». Importes solo de HECHOS y nunca en la tarea."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Economia": [
+    {
+      "id": "lectura-plan",
+      "nombre": "Lectura del plan económico",
+      "desc": "Interpretación ejecutiva de la cuenta del estudio.",
+      "instr": "Interpreta el plan económico: margen bruto y neto, peso de la estructura, coste/hora del equipo, plan vs real del año. Tres conclusiones y tres palancas de mejora con su efecto esperado expresado cualitativamente (no inventes cifras nuevas)."
+    },
+    {
+      "id": "tesoreria",
+      "nombre": "Alertas de tesorería ⇢",
+      "desc": "Meses tensos, medidas y cobros que los cubren.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Analiza la tesorería mensual en el texto (HECHOS: meses con saldo acumulado negativo, causas y medidas) y propón las tareas accionables (p. ej. «Adelantar certificación <n>», «Solicitar provisión de fondos a <cliente>», «Aplazar gasto <concepto>»). Importes solo de HECHOS y nunca en la tarea."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Normativa": [
+    {
+      "id": "consultar",
+      "nombre": "Consultar normativa",
+      "entrada": {
+        "etiqueta": "Consulta normativa",
+        "ph": "p. ej. ¿Qué retranqueo exige el PGOU para viviendas en suelo urbano?",
+        "req": true
+      },
+      "desc": "Consulta REAL al módulo normativo (Terral + UrbaLex) con citas.",
+      "instr": "NO respondas de memoria. Usa SOLO las fuentes que aparecen en HECHOS.consultaNormativa (el servidor ya consultó a Terral y UrbaLex). Si HECHOS no trae fuentes, di literalmente \"no pude verificar: el módulo normativo no está disponible\"."
+    },
+    {
+      "id": "preparar-consulta",
+      "nombre": "Preparar consulta UrbaLex",
+      "ref": "expedientes",
+      "entrada": {
+        "etiqueta": "Duda normativa",
+        "ph": "p. ej. retranqueos y altura máxima para ampliar una vivienda en suelo urbano",
+        "req": true
+      },
+      "desc": "Reformula la duda en consultas precisas para el módulo normativo.",
+      "instr": "NO respondas la cuestión jurídica (eso lo hace el módulo UrbaLex con fuentes verificadas). Reformula la duda en 2-4 consultas precisas y autocontenidas listas para pegar en la consulta normativa (ámbito territorial, tipo de suelo, uso, parámetro), y lista los datos del expediente que faltan para que la consulta sea concluyente."
+    },
+    {
+      "id": "mapa-normativo",
+      "nombre": "Mapa normativo del expediente",
+      "ref": "expedientes",
+      "req": true,
+      "desc": "Qué bloques normativos revisar (sin dictaminar).",
+      "instr": "Lista los bloques normativos que habitualmente hay que revisar para este tipo de expediente (urbanística municipal y autonómica, CTE por documentos básicos, accesibilidad, patrimonio si procede…), como checklist de revisión. No cites artículos ni afirmes vigencias: indica que cada punto se comprueba en la pestaña Normativa."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "IADatos": [
+    {
+      "id": "clausula-cliente",
+      "nombre": "Cláusula de transparencia IA",
+      "desc": "Texto para informar al cliente del uso de IA en el estudio.",
+      "instr": "Redacta una cláusula informativa breve para encargos/propuestas que explique al cliente qué herramientas de IA usa el estudio, para qué, qué datos tratan y que las decisiones técnicas y las cifras las firma el técnico. Basado en el uso real de HECHOS. Lenguaje claro, sin tecnicismos."
+    },
+    {
+      "id": "informe-uso",
+      "nombre": "Informe de uso",
+      "desc": "Resumen de cuánto y para qué se usa la IA.",
+      "instr": "Resume el uso de IA del asiento (de HECHOS) y propone buenas prácticas para el equipo."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "GuiaMesa": [
+    {
+      "id": "tutor",
+      "nombre": "Tutor de la mesa de obra",
+      "entrada": {
+        "etiqueta": "¿Qué quieres hacer?",
+        "ph": "p. ej. medir la superficie de cubierta y presupuestarla con desperdicio",
+        "req": true
+      },
+      "desc": "Explica paso a paso cómo hacerlo en la mesa.",
+      "instr": "Explica paso a paso cómo hacerlo en la mesa de obra de OBRA (abrir proyecto, subir plano, calibrar por cota, herramientas L/A/R/C, presupuesto con precio y desperdicio, comprobaciones, predimensionado, dossier, BCF). Pasos numerados y breves; si algo no lo hace la mesa, dilo."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Guia": [
+    {
+      "id": "donde-esta",
+      "nombre": "¿Dónde está…?",
+      "entrada": {
+        "etiqueta": "¿Qué buscas?",
+        "ph": "p. ej. dónde se calibra la escala · cómo se imputan horas · qué puede pedirle al bot",
+        "req": true
+      },
+      "desc": "Lleva al apartado de la guía que lo explica.",
+      "instr": "Di en qué apartado de la Guía de uso está la respuesta (1·Qué es, 2·Cuentas de IA, 3·Cómo entrar y dos vías, 4·La mesa, 5·Las pestañas de la oficina, 6·Copiloto, 7·Organización, 8·Datos, 9·Evolución y primeros pasos; la pestaña «Guía de la mesa de obra» detalla la parte gráfica) y resume en 2-4 líneas lo que allí se explica. Si la guía no lo cubre, dilo y sugiere dónde pedirlo (el proyecto evoluciona con lo que el despacho pide)."
+    },
+    {
+      "id": "pase-guia",
+      "nombre": "Paseo guiado",
+      "entrada": {
+        "etiqueta": "¿Para quién?",
+        "ph": "p. ej. nuevo integrante del despacho · dirección · alguien escéptico con la IA",
+        "req": false
+      },
+      "desc": "La plataforma en 10 líneas, adaptado a quien la va a usar.",
+      "instr": "Resume la Guía de uso en ~10 líneas ADAPTADAS al destinatario indicado: qué es Terral·IA, la regla de oro (la IA propone, la persona decide), las dos cuentas cedidas (Gemini visión / Grok organización y bot), la web y el bot como dos vías, y los primeros 5 minutos por donde empezar. Sin promesas que la guía no haga."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Curso": [
+    {
+      "id": "ruta",
+      "nombre": "Ruta de aprendizaje",
+      "entrada": {
+        "etiqueta": "Tu objetivo",
+        "ph": "p. ej. usar IA para memorias y renders en 2 semanas",
+        "req": true
+      },
+      "desc": "Ruta personalizada por las lecciones del curso.",
+      "instr": "Diseña una ruta de aprendizaje usando SOLO las lecciones del curso listadas en DATOS.curso: orden, por qué cada una y una práctica aplicada al estudio. Duración realista."
+    },
+    {
+      "id": "quiz",
+      "nombre": "Quiz de repaso",
+      "entrada": {
+        "etiqueta": "Módulo o tema",
+        "ph": "p. ej. M1 · Fundamentos",
+        "req": false
+      },
+      "desc": "5 preguntas de repaso con solución.",
+      "instr": "Crea 5 preguntas tipo test (4 opciones, una correcta, solución razonada) sobre el tema indicado, basadas en los títulos y contenidos del curso de DATOS.curso."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Lecciones": [
+    {
+      "id": "patrones",
+      "nombre": "Patrones recurrentes ⇢",
+      "desc": "Errores que se repiten, con su cambio de protocolo.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Agrupa las lecciones en patrones recurrentes en el texto (cuáles se repiten, cuáles no se han aplicado) y propón una tarea por cambio de protocolo concreto: titulo «Protocolo: <cambio>» (checklist, plantilla o revisión), notas con el patrón que lo motiva citando las lecciones de origen."
+    },
+    {
+      "id": "leccion-incidente",
+      "nombre": "Lección desde incidente",
+      "ref": "expedientes",
+      "entrada": {
+        "etiqueta": "Qué ha pasado",
+        "ph": "describe el incidente o desviación",
+        "req": true
+      },
+      "salida": "propuesta",
+      "col": "lecciones",
+      "desc": "Convierte un incidente en lección aprendida registrada.",
+      "instr": "Redacta UNA lección aprendida: titulo en forma de regla accionable y detalle con «Qué pasó · Por qué · Qué cambiamos». Elige el ámbito adecuado."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Estudio": [
+    {
+      "id": "revision-estudio",
+      "nombre": "Revisión del estudio",
+      "desc": "Datos que faltan, seguro RC y obligaciones.",
+      "instr": "Revisa los datos del estudio: qué falta y por qué importa (facturación, visados, propuestas), estado de la póliza RC según HECHOS y recordatorio de obligaciones recurrentes de un estudio en España (colegiación, RC, protección de datos) sin afirmar plazos legales concretos."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "DatosEstudio": [
+    {
+      "id": "sintesis-diagnostico",
+      "nombre": "Síntesis del diagnóstico",
+      "desc": "Lectura de los formularios de diagnóstico de empresa.",
+      "instr": "Sintetiza el estado de los diagnósticos (de HECHOS): grado de cumplimentación, carencias más frecuentes y qué módulos de la oficina ayudarían a cada empresa."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Vigilancia": [
+    {
+      "id": "seguimiento-diagnosticos",
+      "nombre": "Seguimiento de diagnósticos ⇢",
+      "desc": "Recordatorios a empresas estancadas, uno por tarea.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Indica en el texto qué empresas están estancadas o incompletas (HECHOS) y en qué secciones, y propón UNA tarea por empresa: titulo «Recordar diagnóstico a <empresa>», notas con el recordatorio breve y cordial listo para enviar. Solo empresas de HECHOS."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Horas": [
+    {
+      "id": "desviacion-horas",
+      "nombre": "Desviación de horas ⇢",
+      "desc": "Desvíos con su acción correctora.",
+      "salida": "propuesta",
+      "col": "tareas",
+      "instr": "Analiza las horas en el texto (por expediente con previstasVsConsumidas en HECHOS: desviación %, alerta si supera 80% o 100%) y propón UNA tarea por expediente desviado: titulo «Revisar horas de <expediente>», notas con la desviación y la acción recomendada. Sin inventar cifras."
+    },
+    {
+      "id": "imputar",
+      "nombre": "Imputar horas ⇢",
+      "entrada": {
+        "etiqueta": "Qué has hecho y cuánto",
+        "ph": "p. ej. medición plano 2ª planta, 45 minutos",
+        "req": true
+      },
+      "salida": "propuesta",
+      "col": "tareas",
+      "desc": "Convierte tu descripción en un registro de horas.",
+      "instr": "Propón UN registro de horas (tarea con titulo \"Imputar: <descripción>\" y notas con los minutos). Extrae los minutos del texto del usuario."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "PanelPrecio": [
+    {
+      "id": "lectura-precio",
+      "nombre": "Lectura de precio",
+      "desc": "Hora cobrada contra suelo y mínimo, con semáforo.",
+      "instr": "Interpreta el panel de precio: hora cobrada vs sueloHora y minimoHora, semáforo, concentración de cartera, DSO. Usa SOLO las cifras de HECHOS."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Diario": [
+    {
+      "id": "resumen-semana",
+      "nombre": "Resumen semanal del diario",
+      "desc": "Qué pasó esta semana en las obras, listo para el cliente.",
+      "instr": "Resume las entradas del diario de esta semana (HECHOS) en un párrafo para el cliente: visitas, incidencias, avance. Sin inventar."
+    },
+    {
+      "id": "incidencia-desde-texto",
+      "nombre": "Estructurar entrada ⇢",
+      "entrada": {
+        "etiqueta": "Qué ha pasado",
+        "ph": "p. ej. visité la obra, el fontanero no vino, cubierta al 80%",
+        "req": true
+      },
+      "salida": "propuesta",
+      "col": "tareas",
+      "desc": "Convierte tu texto libre en una entrada estructurada del diario.",
+      "instr": "Propón UNA tarea con titulo resumiendo la incidencia y notas con el texto original y la fecha. Tipo \"visita\" o \"incidencia\" según el contenido."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Organizacion": [
+    {
+      "id": "explicar-boletin",
+      "nombre": "Explicar el boletín",
+      "desc": "Qué dice el último boletín y qué decisiones te tocan.",
+      "instr": "Explica el último boletín de la organización virtual: lo importante, decisiones que requieren al titular y cómo despachar la bandeja de propuestas (qué aprobar primero). Usa solo HECHOS y DATOS."
+    },
+    {
+      "id": "despachar-bandeja",
+      "nombre": "Despachar la bandeja",
+      "desc": "Criterio para aprobar o descartar las propuestas pendientes.",
+      "instr": "Revisa las propuestas pendientes de la bandeja y sugiere para cada una aprobar / descartar / revisar con una razón breve (duplicidad, falta de dato, prioridad). No inventes propuestas."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Trazas": [
+    {
+      "id": "auditoria-actividad",
+      "nombre": "Auditoría de actividad",
+      "desc": "Resumen de la actividad y anomalías.",
+      "instr": "Resume la actividad registrada (de HECHOS): volumen por colección, borrados y días anómalos. Señala lo que merece revisión humana (borrados masivos, ráfagas) sin acusar a nadie."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Mesa:Med": [
+    {
+      "id": "revisar-partidas",
+      "nombre": "Revisar partidas",
+      "desc": "Sin precio, dibujadas sin escala, duplicadas, desperdicio que falta e importe total.",
+      "instr": "Revisa las partidas de la obra con los HECHOS: lista las sin precio (con etiqueta y cantidad), las duplicadas, las de construcción sin desperdicio y advierte si hay partidas dibujadas sin escala calibrada. Cierra con el importe total tal cual y las 3 correcciones de mayor impacto económico."
+    },
+    {
+      "id": "agrupar-capitulos",
+      "nombre": "Agrupar en capítulos",
+      "salida": "propuesta",
+      "col": "partidas-capitulo",
+      "desc": "Propone un capítulo para cada partida; tú decides qué aplicar.",
+      "instr": "Propón un capítulo para cada partida según su etiqueta y tipo (p. ej. Demoliciones, Estructura, Albañilería, Cubiertas, Instalaciones, Carpintería, Acabados). Cada item: {\"id\": id de la partida de DATOS, \"capitulo\": \"nombre corto\"}. Usa SOLO ids que aparezcan en DATOS.partidas."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña de la mesa.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña del proyecto abierto. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Mesa:Escala": [
+    {
+      "id": "verificar-calibracion",
+      "nombre": "Verificar calibración",
+      "desc": "Escala actual, unidades del DXF y cómo comprobarla con una cota conocida.",
+      "instr": "Explica el estado de la escala (HECHOS): valor m/px, si viene del DXF o de calibración manual, y propone UNA comprobación concreta con una cota conocida de la obra (p. ej. hueco de escalera). Si no hay escala, indica el paso exacto con la herramienta E."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña de la mesa.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña del proyecto abierto. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Mesa:Comprobaciones": [
+    {
+      "id": "explicar-resultados",
+      "nombre": "Explicar resultados",
+      "desc": "Cada CUMPLE/NO_CUMPLE/FALTAN_DATOS con su evidencia y qué dato falta.",
+      "instr": "Explica el registro de comprobaciones (HECHOS): una línea por comprobación con su resultado y su evidencia (id y estado); para las FALTAN_DATOS di exactamente qué dato falta para cerrarlas. Recuerda el carácter orientativo y que no sustituye proyecto visado."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña de la mesa.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña del proyecto abierto. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Mesa:Terral": [
+    {
+      "id": "preparar-consulta",
+      "nombre": "Preparar consulta normativa",
+      "entrada": {
+        "etiqueta": "Duda normativa",
+        "ph": "p. ej. retranqueos y altura máxima para ampliar en suelo urbano",
+        "req": true
+      },
+      "desc": "Reformula la duda en consultas precisas para el módulo Terral.",
+      "instr": "NO respondas la cuestión jurídica (eso lo hace Terral con fuentes verificadas). Reformula la duda en 2-4 consultas precisas y autocontenidas (ámbito, tipo de suelo, uso, parámetro) y lista los datos que faltan."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña de la mesa.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña del proyecto abierto. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Mesa:Predim": [
+    {
+      "id": "explicar-calculo",
+      "nombre": "Explicar cálculo",
+      "entrada": {
+        "etiqueta": "Calculadora o comprobación",
+        "ph": "p. ej. viga de madera 4 m con carga",
+        "req": false
+      },
+      "desc": "Fórmula, hipótesis y por qué es orientativo.",
+      "instr": "Explica la calculadora de predimensionado que se pregunte: fórmula de comprobación que usa la app, hipótesis (cargas, límites L/250-L/400, eliminación de puentes térmicos), qué entrada afecta a qué salida y por qué el resultado es orientativo (no sustituye proyecto visado). No inventes valores de cálculo: usa los de HECHOS/DATOS si los hay."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña de la mesa.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña del proyecto abierto. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Mesa:Asistente": [
+    {
+      "id": "invocar-skill",
+      "nombre": "Invocar skill",
+      "entrada": {
+        "etiqueta": "Qué quieres (o \"lista\")",
+        "ph": "p. ej. revisar partidas · lista",
+        "req": true
+      },
+      "desc": "Ejecuta una skill del copiloto desde el chat (equivale a /skill nombre).",
+      "instr": "Si piden la lista, enumera las skills disponibles de la mesa con una frase. Si piden una acción, di cuál ejecutaría (el usuario la dispara con /skill <id> en el chat de la obra) y qué hechos usaría."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña de la mesa.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña del proyecto abierto. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Mesa:IA": [
+    {
+      "id": "revisar-automedicion",
+      "nombre": "Revisar automedición",
+      "desc": "Partidas IA con confianza baja y áreas anómalas.",
+      "instr": "Revisa las partidas de automedición (HECHOS): lista las de confianza < 0,6 y las áreas fuera de rango (menos de 1 m² o más de 200 m²), y recomienda para cada una verificar en el plano, borrarla o medirla a mano. Sin inventar valores."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña de la mesa.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña del proyecto abierto. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Mesa:CAD": [
+    {
+      "id": "proponer-capas",
+      "nombre": "Proponer capas",
+      "desc": "Qué capas parecen muros, forjados o carpintería según nombres y geometría (sin IA).",
+      "instr": "Con los HECHOS y el nombre de capas que aporte el usuario, sugiere la asignación razonable para el modelo 3D (capas de trazos abiertos → muros; capas con recintos → forjados; nombres típicos: MUROS/STRUCT/ALBAIL/FORJADO/LOSAS vs PUERTAS/VENTANAS/CARPINTERIA/MOBILIARIO/COTAS). Es una heurística de nombres: pide al usuario confirmar en la tabla de la pestaña CAD."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña de la mesa.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña del proyecto abierto. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Mesa:BCF": [
+    {
+      "id": "priorizar-incidencias",
+      "nombre": "Priorizar incidencias",
+      "desc": "Choques por disciplina y gravedad.",
+      "instr": "Con la lista de choques que aporte el usuario (o las pasadas de HECHOS), prioriza por gravedad (estructural > instalacion > acabado) y disciplina, y propone el orden de resolución. Si no hay datos de choques, dilo y explica cómo generar la pasada de coordinación."
+    },
+    {
+      "id": "redactar-incidencia",
+      "nombre": "Redactar incidencia ⇢",
+      "entrada": {
+        "etiqueta": "Qué ha pasado en obra",
+        "ph": "p. ej. paso de instalación choca con viga en S1",
+        "req": true
+      },
+      "salida": "propuesta",
+      "col": "tareas",
+      "desc": "Incidencia BCF + tarea de registro.",
+      "instr": "Redacta la incidencia BCF (título, descripción, prioridad, disciplina) y propón UNA tarea con titulo \"BCF: <título>\" y notas con la descripción completa y prioridad."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña de la mesa.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña del proyecto abierto. Si la respuesta exige datos que no hay, dilo."
+    }
+  ],
+  "Mesa:Ayuda": [
+    {
+      "id": "tutor",
+      "nombre": "Tutor de la mesa",
+      "entrada": {
+        "etiqueta": "¿Qué quieres hacer?",
+        "ph": "p. ej. medir cubierta y presupuestarla con desperdicio",
+        "req": true
+      },
+      "desc": "Paso a paso para hacerlo en la mesa de obra.",
+      "instr": "Explica paso a paso cómo hacerlo en la mesa de obra (abrir proyecto, subir plano/DXF, calibrar con E, herramientas L/A/R/C, precio y desperdicio, comprobaciones, predimensionado, CAD→modelo 3D, BCF, dossier). Pasos numerados y breves; si algo no lo hace la mesa, dilo."
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "entrada": {
+        "etiqueta": "Tu pregunta sobre esta pestaña",
+        "ph": "¿Qué quieres saber o redactar?",
+        "req": true
+      },
+      "desc": "Pregunta libre con el contexto de esta pestaña de la mesa.",
+      "instr": "Responde a la pregunta del usuario usando los HECHOS y DATOS de esta pestaña del proyecto abierto. Si la respuesta exige datos que no hay, dilo."
+    }
+  ]
+}

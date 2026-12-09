@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Boletín de dirección</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font: 11px/1.5 "DejaVu Sans", "Helvetica Neue", Arial, sans-serif; color: #1a2430; margin: 0; }
+  h1 { font-size: 20px; margin: 0 0 4px; border-bottom: 2px solid #f59e0b; padding-bottom: 6px; }
+  p { margin: 4px 0; }
+  .meta { color: #5a6674; font-size: 10px; margin: 4px 0 10px; }
+  .pie { margin-top: 18px; border-top: 1px solid #ccd3da; padding-top: 8px; color: #5a6674; font-size: 9px; }
+</style>
+</head>
+<body>
+<h1>Boletín de dirección</h1>
+<p class="meta">{{ fecha }}{% if motor %} · {{ motor|texto }}{% endif %} · Terral·IA</p>
+{% for parrafo in parrafos %}<p>{{ parrafo|texto }}</p>{% endfor %}
+<p class="pie">Generado por la organización virtual del estudio el {{ generado }}. Las propuestas se deciden siempre
+en la bandeja; este boletín es informativo y no constituye una decisión.</p>
+</body>
+</html>

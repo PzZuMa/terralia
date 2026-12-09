@@ -1,0 +1,2 @@
+{"t": "2026-01-02T09:00:00.000Z", "codigo": "DIAG-IMP-1111", "ok": true, "empresa": "Import Alfa"}
+{"t": "2026-01-03T09:00:00.000Z", "codigo": "DIAG-MAL", "ok": false, "empresa": null}

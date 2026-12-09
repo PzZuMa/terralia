@@ -1,0 +1,10 @@
+{
+  "empresa": {"nombre": "Import Alfa", "personas": 3},
+  "contabilidad": {"facturacionAnual": 150000},
+  "_meta": {
+    "codigo": "DIAG-IMP-1111",
+    "empresa": "Import Alfa",
+    "actualizadoEn": "2026-02-01T10:00:00.000Z",
+    "completadas": 2
+  }
+}

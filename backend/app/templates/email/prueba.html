@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block encabezado %}{{ titulo | default("Prueba de correo") }}{% endblock %}
+
+{% block contenido %}
+  <p style="margin: 0 0 12px;">Hola{% if nombre %}, {{ nombre }}{% endif %}:</p>
+  <p style="margin: 0 0 12px;">
+    {{ mensaje | default("Este es un correo de prueba enviado desde Terralia.") }}
+  </p>
+  <p style="margin: 0; color: #64748b; font-size: 13px;">
+    Si no esperabas este mensaje, puedes ignorarlo.
+  </p>
+{% endblock %}

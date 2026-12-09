@@ -1,0 +1,47 @@
+[
+  {
+    "id": "aa000000-0000-4000-8000-00000000e231",
+    "creadoEn": "2026-04-01T08:04:00.000Z",
+    "departamento": "secretaria",
+    "origen": {
+      "vista": "Mesa:Med",
+      "skill": "revisar-partidas",
+      "refId": "90000000-0000-4000-8000-00000000e231",
+      "ciclo": "2026-04-01T08-00-00-000Z"
+    },
+    "col": "tareas",
+    "item": {
+      "titulo": "Propuesta sintética pendiente",
+      "expedienteId": "e0000000-0000-4000-8000-00000000e231",
+      "origen": "organizacion:secretaria"
+    },
+    "estado": "pendiente"
+  },
+  {
+    "id": "aa000000-0000-4000-8000-00000000e232",
+    "creadoEn": "2026-03-30T09:00:00.000Z",
+    "departamento": "licitaciones",
+    "origen": {
+      "investigacion": "licitaciones",
+      "ciclo": "2026-03-30T08-00-00-000Z"
+    },
+    "col": "encargos",
+    "item": {
+      "titulo": "Encargo sintético aplicado",
+      "importe": 1000
+    },
+    "estado": "aplicada",
+    "registroId": "f0000000-0000-4000-8000-00000000e231",
+    "decididoEn": "2026-03-31T09:00:00.000Z",
+    "decididoPor": "Dirección"
+  },
+  {
+    "id": "aa000000-0000-4000-8000-00000000e239",
+    "departamento": "",
+    "col": "tareas",
+    "item": {
+      "titulo": "Propuesta inválida"
+    },
+    "estado": "pendiente"
+  }
+]
